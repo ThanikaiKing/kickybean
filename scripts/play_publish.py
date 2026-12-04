@@ -52,6 +52,11 @@ def main() -> int:
     ap.add_argument("--skip-listing", action="store_true", help="don't change the store listing or graphics")
     ap.add_argument("--testers-group", action="append", default=[], help="Google Group email to add as testers")
     ap.add_argument("--dry-run", action="store_true", help="validate, then discard the edit")
+    ap.add_argument(
+        "--no-review", action="store_true",
+        help="commit without sending for review; send it from Play Console. Needed after a rejection, "
+        "when Play refuses to validate edits that would go straight to review",
+    )
     args = ap.parse_args()
 
     creds = service_account.Credentials.from_service_account_file(
@@ -123,14 +128,17 @@ def main() -> int:
             ).execute()
             print(f"{args.track} testers: {', '.join(args.testers_group)}")
 
-        edits.validate(packageName=PACKAGE, editId=edit_id).execute()
-        print("edit validated")
+        if not args.no_review:
+            edits.validate(packageName=PACKAGE, editId=edit_id).execute()
+            print("edit validated")
         if args.dry_run:
             edits.delete(packageName=PACKAGE, editId=edit_id).execute()
             print("dry run: edit discarded")
         else:
-            edits.commit(packageName=PACKAGE, editId=edit_id).execute()
-            print("edit committed")
+            edits.commit(
+                packageName=PACKAGE, editId=edit_id, changesNotSentForReview=args.no_review or None,
+            ).execute()
+            print("edit committed" + (" (not sent for review: send it from Play Console)" if args.no_review else ""))
         return 0
     except HttpError as err:
         print(f"Play API error {err.resp.status}: {err._get_reason()}", file=sys.stderr)

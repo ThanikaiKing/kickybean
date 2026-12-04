@@ -28,7 +28,7 @@ In CI, set the `KICK_KEYSTORE_FILE`, `KICK_KEYSTORE_PASSWORD`, `KICK_KEY_ALIAS` 
    ```bash
    ./gradlew clean testDebugUnitTest lintRelease bundleRelease
    ```
-   Upload with `python scripts/play_publish.py --sa <service-account.json> --track internal` (add `--dry-run` first). Use `--track alpha` for closed testing; while the app is still a draft, Play only accepts `--status draft` there.
+   Upload with `python scripts/play_publish.py --sa <service-account.json> --track internal` (add `--dry-run` first). Use `--track alpha` for closed testing; while the app is still a draft, Play only accepts `--status draft` there. After a rejection, Play refuses edits that would go straight to review: add `--no-review`, then send the changes from the Publishing overview page in Play Console.
 4. Install a release build on a real phone and do a full count to ten before promoting it. R8 shrinking only runs in release builds.
 5. Tag the commit: `git tag v1.0 && git push origin v1.0`.
 
