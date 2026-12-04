@@ -1,7 +1,7 @@
-"""Build the KickyBean GitHub Pages site from PRIVACY.md and TERMS.md.
+"""Build the LittleBean GitHub Pages site from PRIVACY.md and TERMS.md.
 
 The Markdown files at the repository root are the only source: edit those, and the
-"Pages" workflow republishes https://thanikaiking.github.io/kickybean/ on push to main.
+"Pages" workflow republishes https://thanikaiking.github.io/littlebean/ on push to main.
 
     pip install markdown
     python scripts/build_site.py          # writes _site/ (gitignored)
@@ -16,8 +16,8 @@ import markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
-BASE = "https://thanikaiking.github.io/kickybean"
-REPO = "https://github.com/ThanikaiKing/kickybean"
+BASE = "https://thanikaiking.github.io/littlebean"
+REPO = "https://github.com/ThanikaiKing/littlebean"
 
 # Colours from design/tokens.css. Chillax may not be redistributed, so the site uses system fonts.
 CSS = """
@@ -71,7 +71,7 @@ PAGE = """<!DOCTYPE html>
 </head>
 <body>
 <header class="top"><div>
-<a class="brand" href="{root}">KickyBean</a>
+<a class="brand" href="{root}">LittleBean</a>
 <a href="{root}privacy/"{privacy_current}>Privacy</a>
 <a href="{root}terms/"{terms_current}>Terms</a>
 <a href="{repo}">Source</a>
@@ -79,20 +79,20 @@ PAGE = """<!DOCTYPE html>
 <main>
 {body}
 </main>
-<footer>KickyBean is a counting aid, not a medical device. If your baby's movements slow down, stop, or change, call your maternity unit or midwife straight away.<br>
+<footer>LittleBean is a counting journal, not a medical device, and it doesn't give medical advice. If you're worried about your baby's movements, contact your midwife or doctor.<br>
 &copy; PhoenixDev Interactive &middot; <a href="{repo}">Source on GitHub</a></footer>
 </body>
 </html>
 """
 
-HOME = f"""<h1>KickyBean: Baby Kick Counter</h1>
-<p>A calm, private Android app for counting your baby's movements each day, from week 28. Tap Bean each time you feel a movement; the app times how long ten movements take and, over a few days, learns your baby's usual pattern.</p>
-<div class="note"><strong>KickyBean is a counting aid, not a medical device.</strong> If your baby's movements slow down, stop, or change in pattern, call your maternity unit or midwife straight away, day or night.</div>
+HOME = f"""<h1>LittleBean: Baby Kick Counter</h1>
+<p>A calm, private Android journal for counting your baby's movements. Tap Bean each time you feel a movement; the app times how long ten movements take and keeps a record of every count.</p>
+<div class="note"><strong>LittleBean is a counting journal, not a medical device.</strong> It doesn't monitor your baby or give medical advice. If you're worried about your baby's movements, contact your midwife or doctor.</div>
 <p>Everything stays on your phone. There's no account, no analytics, no ads, and no internet permission.</p>
 <ul class="cards">
 <li><a href="privacy/"><strong>Privacy policy</strong>What the app stores, where, and what never leaves your phone.</a></li>
-<li><a href="terms/"><strong>Terms of use</strong>The medical disclaimer and the terms for using the app.</a></li>
-<li><a href="{REPO}"><strong>Source code</strong>KickyBean is open source under the Apache License 2.0.</a></li>
+<li><a href="terms/"><strong>Terms of use</strong>The disclaimer and the terms for using the app.</a></li>
+<li><a href="{REPO}"><strong>Source code</strong>LittleBean is open source under the Apache License 2.0.</a></li>
 </ul>
 """
 
@@ -125,17 +125,17 @@ def main() -> None:
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     shutil.copy(ROOT / "fastlane/metadata/android/en-US/images/icon.png", OUT / "icon.png")
     (OUT / "index.html").write_text(
-        page("", "KickyBean: Baby Kick Counter", "A calm, private baby kick counter for Android.", HOME),
+        page("", "LittleBean: Baby Kick Counter", "A calm, private baby kick counter for Android.", HOME),
         encoding="utf-8",
     )
     for slug, name, description in [
-        ("privacy", "PRIVACY.md", "KickyBean's privacy policy: your counts stay on your phone."),
-        ("terms", "TERMS.md", "KickyBean's terms of use and medical disclaimer."),
+        ("privacy", "PRIVACY.md", "LittleBean's privacy policy: your counts stay on your phone."),
+        ("terms", "TERMS.md", "LittleBean's terms of use and disclaimer."),
     ]:
         title, body = from_markdown(name)
         (OUT / slug).mkdir()
         (OUT / slug / "index.html").write_text(
-            page(slug, f"{title} | KickyBean", description, body), encoding="utf-8"
+            page(slug, f"{title} | LittleBean", description, body), encoding="utf-8"
         )
     print(f"site built in {OUT}")
 

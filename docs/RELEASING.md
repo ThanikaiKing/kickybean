@@ -34,19 +34,18 @@ In CI, set the `KICK_KEYSTORE_FILE`, `KICK_KEYSTORE_PASSWORD`, `KICK_KEY_ALIAS` 
 
 ## 3. Play Console checklist (first release)
 
-- [ ] **Clinical review.** A midwife or obstetrician has reviewed the safety copy in `strings.xml` and the safety rules in `docs/PLAN.md` §1.
+- [ ] **Not a medical app.** No medical advice, alerts or verdicts have crept in (see CONTRIBUTING.md). Play Console only lets organization accounts publish apps with Medical health features, and this app is published from a personal account.
 - [ ] **Testing requirement.** New personal developer accounts must run a closed test with at least 12 testers for 14 days before applying for production. Check the current rule in Play Console.
-- [ ] **Privacy policy URL:** `https://thanikaiking.github.io/kickybean/privacy/` (terms: `/terms/`). Edit `PRIVACY.md` or `TERMS.md`; the Pages workflow republishes on push to main. The app's About screen links to both pages (`AboutScreen.kt`).
+- [ ] **Privacy policy URL:** `https://thanikaiking.github.io/littlebean/privacy/` (terms: `/terms/`). Edit `PRIVACY.md` or `TERMS.md`; the Pages workflow republishes on push to main. The app's About screen links to both pages (`AboutScreen.kt`).
 - [ ] **Data safety:** no data collected, no data shared. The app has no internet permission. Data stays on the device and the user can delete it by uninstalling.
-- [ ] **Health apps declaration** (App content): tick the features that apply (pregnancy and maternal health tracking). The app is not a medical device and makes no diagnostic claims.
+- [ ] **Health apps declaration** (App content): must not tick a Medical category. The first submission ticked "Reproductive and sexual health" (Medical) and was rejected, because Medical health apps need an organization account.
 - [ ] **Ads:** none. **Target audience:** 18 and over. **Content rating:** complete the questionnaire (no objectionable content).
-- [ ] **Category:** Health & Fitness, or Parenting.
+- [ ] **Category:** Parenting.
 - [ ] **Store listing:** copy is in `fastlane/metadata/android/en-US/`. Add at least two phone screenshots, a 512×512 icon and a 1024×500 feature graphic.
-- [ ] **App name:** the listing title is "KickyBean: Baby Kick Counter". The launcher name is "KickyBean" (`app_name` in `strings.xml`); the listing title adds "Baby Kick Counter" so people searching for it find the app.
+- [ ] **App name:** the listing title is "LittleBean: Baby Kick Counter". The launcher name is "LittleBean" (`app_name` in `strings.xml`); the listing title adds "Baby Kick Counter" so people searching for it find the app.
 
 ## 4. Manual tests that unit tests can't cover
 
-- [ ] Two-hour alert with the app in the background and the phone idle (Doze). It may arrive a few minutes late.
 - [ ] Daily reminder fires, and survives a reboot.
 - [ ] Reminder time is right after a clock change (daylight saving).
 - [ ] Force-close the app mid-count, then reopen it: the count is still there.

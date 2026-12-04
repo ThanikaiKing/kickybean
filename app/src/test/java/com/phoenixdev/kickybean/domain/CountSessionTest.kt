@@ -2,7 +2,6 @@ package com.phoenixdev.kickybean.domain
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -70,7 +69,6 @@ class CountSessionTest {
     fun `pause stops the clock and resume excludes the paused time`() {
         val paused = tapTimes(0).pause(at(10 * minute))
         assertTrue(paused.isPaused)
-        assertNull(paused.timeoutAt())
         assertEquals(10 * 60_000L, paused.activeMs(at(50 * minute)))
 
         val resumed = paused.resume(at(40 * minute))
@@ -87,33 +85,18 @@ class CountSessionTest {
     }
 
     @Test
-    fun `two-hour limit excludes paused time`() {
-        val s = tapTimes(0).pause(at(60 * minute)).resume(at(90 * minute))
-        assertEquals(at(150 * minute), s.timeoutAt())
-        assertFalse(s.isTimedOut(at(149 * minute)))
-        assertTrue(s.isTimedOut(at(150 * minute)))
+    fun `there is no time limit on a count`() {
+        val s = tapTimes(0).tap(at(5 * 60 * minute))
+        assertEquals(2, s.count)
+        assertTrue(s.isOpen)
+        assertEquals(5 * 60 * 60_000L, s.activeMs(at(5 * 60 * minute)))
     }
 
     @Test
-    fun `timeout ends at the exact limit even when detected late`() {
-        val s = tapTimes(0, 60, 120)
-        val out = s.timeOut(at(5 * 60 * minute))
-        assertEquals(Outcome.TIMED_OUT, out.outcome)
-        assertEquals(at(120 * minute), out.endedAt)
-        assertEquals(TWO_HOURS_MS, out.activeMs(at(9 * 60 * minute)))
-        assertSame(out, out.tap(at(6 * 60 * minute)))
-    }
-
-    @Test
-    fun `taps after the limit are refused`() {
-        val s = tapTimes(0)
-        assertSame(s, s.tap(at(121 * minute)))
-    }
-
-    @Test
-    fun `a completed ten never times out`() {
+    fun `taps after ten are ignored`() {
         val s = tapTimes(*LongArray(10) { it * 10 * minute })
-        assertFalse(s.isTimedOut(at(500 * minute)))
+        assertEquals(Outcome.COMPLETED, s.outcome)
+        assertSame(s, s.tap(at(500 * minute)))
     }
 
     @Test
@@ -134,7 +117,5 @@ class CountSessionTest {
             movements = live.movements.toList(),
         )
         assertEquals(live.activeMs(at(30 * minute)), restored.activeMs(at(30 * minute)))
-        assertEquals(live.timeoutAt(), restored.timeoutAt())
-        assertNotNull(restored.timeoutAt())
     }
 }

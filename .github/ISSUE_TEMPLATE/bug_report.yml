@@ -37,4 +37,4 @@ body:
     id: version
     attributes:
       label: App version
-      description: Android Settings > Apps > KickyBean > App info, or the Play Store page.
+      description: Android Settings > Apps > LittleBean > App info, or the Play Store page.

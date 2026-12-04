@@ -3,12 +3,15 @@ package com.phoenixdev.kickybean.domain
 import java.time.Duration
 import java.time.Instant
 
+/**
+ * [TIMED_OUT] only comes from version 1.0, which stopped counts at two hours. New counts never
+ * get it; it stays so those records still load, and they show as "N of 10".
+ */
 enum class Outcome { IN_PROGRESS, COMPLETED, TIMED_OUT, DISCARDED }
 
 enum class Feel { STRONG, GENTLE, USUAL }
 
 const val TARGET_MOVEMENTS = 10
-const val TWO_HOURS_MS = 2L * 60 * 60 * 1000
 const val DOUBLE_TAP_GUARD_MS = 1_000L
 
 /**
@@ -43,23 +46,13 @@ data class CountSession(
         return (Duration.between(start, end).toMillis() - pausedMs).coerceAtLeast(0)
     }
 
-    /** The wall-clock moment the two-hour limit is reached, if the clock is running. */
-    fun timeoutAt(): Instant? {
-        val start = startedAt ?: return null
-        if (!isRunning) return null
-        return start.plusMillis(TWO_HOURS_MS + pausedMs)
-    }
-
-    fun isTimedOut(now: Instant): Boolean =
-        isOpen && isStarted && !reachedTarget && activeMs(now) >= TWO_HOURS_MS
-
     /**
      * Records a movement. A tap while paused resumes the clock first.
      * Taps within [DOUBLE_TAP_GUARD_MS] of the previous one are ignored when [guardOn].
      * Reaching [target] completes the session at once, so a ten is never lost.
      */
     fun tap(now: Instant, guardOn: Boolean = true): CountSession {
-        if (!isOpen || reachedTarget || isTimedOut(now)) return this
+        if (!isOpen || reachedTarget) return this
         val last = movements.lastOrNull()
         if (guardOn && last != null && Duration.between(last, now).toMillis() < DOUBLE_TAP_GUARD_MS) {
             return this
@@ -80,15 +73,6 @@ data class CountSession(
         val at = pausedAt ?: return this
         val gap = Duration.between(at, now).toMillis().coerceAtLeast(0)
         return copy(pausedMs = pausedMs + gap, pausedAt = null)
-    }
-
-    /** Ends the session at the exact two-hour mark, however late the check runs. */
-    fun timeOut(now: Instant): CountSession {
-        if (!isOpen || !isStarted) return this
-        val folded = resume(now)
-        val limit = folded.startedAt!!.plusMillis(TWO_HOURS_MS + folded.pausedMs)
-        val end = if (limit.isBefore(now)) limit else now
-        return folded.copy(endedAt = end, outcome = Outcome.TIMED_OUT)
     }
 
     fun discard(now: Instant): CountSession {

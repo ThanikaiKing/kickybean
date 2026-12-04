@@ -1,11 +1,11 @@
-# Contributing to KickyBean
+# Contributing to LittleBean
 
-Thank you for helping. A few things are different here because this app touches pregnancy safety.
+Thank you for helping. A few things are different here because this app is used during pregnancy.
 
-## Safety comes first
+## A counting journal, not a medical app
 
-- All safety wording sits in one block of `app/src/main/res/values/strings.xml`. **Don't change it, or the safety rules (week 28, the two-hour limit, the call sheet), without saying so clearly in your pull request.** Those changes need review by a midwife or obstetrician before release.
-- The app must never reassure. It shows the time ten took and how that compares to the user's usual. It never says "everything is fine".
+- LittleBean records counts. It must not give medical advice, raise alerts that tell people what to do, or judge a count (no "slower than usual", no "everything is fine"). Pull requests that add such features won't be accepted: they would make it a medical app, which needs clinical review and a different kind of Play Console account.
+- The disclaimer wording sits at the top of `app/src/main/res/values/strings.xml`. Say clearly in your pull request if you change it.
 - Keep the app offline. Pull requests that add network access, analytics, ads or tracking won't be accepted.
 
 ## Getting set up
@@ -27,6 +27,6 @@ See the [README](README.md) for why the font isn't in the repository.
 
 ## Reporting bugs
 
-Use the bug report template. **Never include real health data** (dates, counts, phone numbers) in an issue.
+Use the bug report template. **Never include real health data** (dates or counts) in an issue.
 
 By contributing, you agree that your contributions are licensed under the [Apache License 2.0](LICENSE).

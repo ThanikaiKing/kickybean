@@ -1,11 +1,6 @@
 package com.phoenixdev.kickybean.ui.counting
 
-import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
@@ -29,7 +24,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,9 +49,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.phoenixdev.kickybean.KickApp
 import com.phoenixdev.kickybean.R
 import com.phoenixdev.kickybean.ui.animationsDisabled
 import com.phoenixdev.kickybean.ui.bean.BEAN_ASPECT
@@ -75,8 +67,6 @@ import com.phoenixdev.kickybean.ui.components.StockStyle
 import com.phoenixdev.kickybean.ui.components.TextLink
 import com.phoenixdev.kickybean.ui.kickViewModel
 import com.phoenixdev.kickybean.ui.minutesSpoken
-import com.phoenixdev.kickybean.ui.safety.CallReason
-import com.phoenixdev.kickybean.ui.safety.CallSheet
 import com.phoenixdev.kickybean.ui.theme.CardShape
 import com.phoenixdev.kickybean.ui.theme.CountStyle
 import com.phoenixdev.kickybean.ui.theme.Kick
@@ -89,27 +79,9 @@ fun CountingScreen(onClose: () -> Unit, onCompleted: (Long) -> Unit) {
     val vm = kickViewModel { CountingViewModel(it) }
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val container = remember { KickApp.container(context) }
     val s = state.session
     var confirmEnd by rememberSaveable { mutableStateOf(false) }
     var pose by remember { mutableStateOf(BeanPose.Idle) }
-
-    // Lets the two-hour receiver know this screen will open the call sheet itself.
-    DisposableEffect(Unit) {
-        container.countingScreenVisible = true
-        onDispose { container.countingScreenVisible = false }
-    }
-
-    // The two-hour notification needs permission; ask once per launch if it's missing.
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
-    LaunchedEffect(Unit) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !NotificationAsk.asked &&
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) {
-            NotificationAsk.asked = true
-            permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
-    }
 
     LaunchedEffect(state.kicks) {
         if (state.kicks == 0 || animationsDisabled(context)) return@LaunchedEffect
@@ -125,7 +97,7 @@ fun CountingScreen(onClose: () -> Unit, onCompleted: (Long) -> Unit) {
     LaunchedEffect(state.closed) { if (state.closed) onClose() }
 
     val requestEnd = { if (s.isStarted && s.isOpen) confirmEnd = true else onClose() }
-    BackHandler(enabled = !state.timedOut) { requestEnd() }
+    BackHandler { requestEnd() }
 
     Column(Modifier.fillMaxSize()) {
         AppBar(
@@ -190,21 +162,6 @@ fun CountingScreen(onClose: () -> Unit, onCompleted: (Long) -> Unit) {
             dismissButton = { TextLink("Keep counting", onClick = { confirmEnd = false }) },
         )
     }
-
-    if (state.timedOut) {
-        CallSheet(
-            reason = CallReason.TimedOut(s.count),
-            unitPhone = state.unitPhone,
-            onDismiss = {
-                vm.timeoutHandled()
-                onClose()
-            },
-        )
-    }
-}
-
-private object NotificationAsk {
-    var asked = false
 }
 
 @Composable

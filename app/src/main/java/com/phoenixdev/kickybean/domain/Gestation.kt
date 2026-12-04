@@ -9,7 +9,6 @@ data class Gestation(val weeks: Int, val days: Int) {
 
     companion object {
         const val TERM_DAYS = 280
-        const val COUNTING_FROM_WEEK = 28
         private const val MAX_DAYS = 44 * 7
 
         /** Null when the due date is more than 40 weeks away or the age passes 44 weeks. */

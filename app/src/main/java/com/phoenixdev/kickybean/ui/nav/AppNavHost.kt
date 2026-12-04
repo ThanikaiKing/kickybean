@@ -25,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -36,8 +35,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.phoenixdev.kickybean.KickApp
-import com.phoenixdev.kickybean.data.prefs.Settings
 import com.phoenixdev.kickybean.ui.components.KickIcons
 import com.phoenixdev.kickybean.ui.counting.CountingScreen
 import com.phoenixdev.kickybean.ui.counting.DoneScreen
@@ -45,8 +42,6 @@ import com.phoenixdev.kickybean.ui.history.HistoryScreen
 import com.phoenixdev.kickybean.ui.history.SessionDetailScreen
 import com.phoenixdev.kickybean.ui.onboarding.SetupScreen
 import com.phoenixdev.kickybean.ui.onboarding.WelcomeScreen
-import com.phoenixdev.kickybean.ui.safety.CallReason
-import com.phoenixdev.kickybean.ui.safety.CallSheet
 import com.phoenixdev.kickybean.ui.settings.AboutScreen
 import com.phoenixdev.kickybean.ui.settings.ExportScreen
 import com.phoenixdev.kickybean.ui.settings.SettingsScreen
@@ -86,9 +81,6 @@ fun AppNavHost(onboarded: Boolean) {
     val snackbar = remember { SnackbarHostState() }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
-    val container = KickApp.container(LocalContext.current)
-    val pendingTimeout by container.pendingCallSheet.collectAsStateWithLifecycle()
-    val settings by container.settings.settings.collectAsStateWithLifecycle(Settings())
 
     Box(Modifier.fillMaxSize().paper(Kick.colors.paper)) {
         Scaffold(
@@ -169,14 +161,6 @@ fun AppNavHost(onboarded: Boolean) {
                 composable(Routes.EXPORT) { ExportScreen(onBack = { nav.popBackStack() }) }
                 composable(Routes.ABOUT) { AboutScreen(onBack = { nav.popBackStack() }) }
             }
-        }
-    }
-
-    // A count that timed out while the counting screen wasn't showing (from the notification,
-    // or found on launch). The counting screen handles its own timeouts.
-    pendingTimeout?.let { count ->
-        if (route != Routes.COUNTING) {
-            CallSheet(CallReason.TimedOut(count), settings.unitPhone, onDismiss = { container.pendingCallSheet.value = null })
         }
     }
 }

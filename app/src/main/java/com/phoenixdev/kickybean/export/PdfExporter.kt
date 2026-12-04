@@ -28,7 +28,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * "Share with my midwife": every finished count as an A4 PDF, written to the cache
+ * "Export PDF": every finished count as an A4 PDF, written to the cache
  * and shared through a FileProvider. Nothing leaves the phone unless the user sends it.
  */
 class PdfExporter(private val context: Context) {
@@ -65,7 +65,7 @@ class PdfExporter(private val context: Context) {
             .putExtra(Intent.EXTRA_STREAM, uri)
             .putExtra(Intent.EXTRA_SUBJECT, "Baby movement counts")
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        return Intent.createChooser(send, "Share with my midwife")
+        return Intent.createChooser(send, "Share PDF")
     }
 
     private inner class Writer(
@@ -98,7 +98,7 @@ class PdfExporter(private val context: Context) {
             newPage()
             text("Baby movement counts", margin, title)
             y += 22f
-            text("Created ${longDateLabel(today)} with KickyBean (time to ten).", margin, small)
+            text("Created ${longDateLabel(today)} with LittleBean (time to ten).", margin, small)
             y += 24f
 
             val facts = buildList {
@@ -106,9 +106,9 @@ class PdfExporter(private val context: Context) {
                     add("Due date" to longDateLabel(due))
                     Gestation.from(due, today)?.let { add("Today" to gestationLabel(it)) }
                 }
-                SessionRepository.usual(sessions)?.let { add("Usual time to ten" to "About ${roundedMinutes(it).coerceAtLeast(1)} min (median of last 7)") }
+                SessionRepository.usual(sessions)?.let { add("Typical time to ten" to "About ${roundedMinutes(it).coerceAtLeast(1)} min (median of last 7)") }
                 add("Counts" to "${sessions.count { it.outcome == Outcome.COMPLETED }} reached ten, " +
-                    "${sessions.count { it.outcome == Outcome.TIMED_OUT }} stopped at two hours")
+                    "${sessions.count { it.outcome == Outcome.TIMED_OUT }} ended before ten")
             }
             facts.forEach { (k, v) ->
                 text(k, margin, head)
@@ -130,11 +130,11 @@ class PdfExporter(private val context: Context) {
                 text(
                     when (s.outcome) {
                         Outcome.COMPLETED -> "10 movements"
-                        else -> "${s.count} in 2 hours"
+                        else -> "${s.count} of ${s.target}"
                     },
                     columns[2], body,
                 )
-                text(if (s.outcome == Outcome.COMPLETED) minutesShort(s.durationMs ?: 0) else "Over 2 h", columns[3], body)
+                text(if (s.outcome == Outcome.COMPLETED) minutesShort(s.durationMs ?: 0) else "–", columns[3], body)
                 text(feelText(s.feel), columns[4], body)
                 y += 8f
                 page!!.canvas.drawLine(margin, y, pageW - margin, y, line)
@@ -178,7 +178,7 @@ class PdfExporter(private val context: Context) {
             val p = page ?: return
             val footY = pageH - 32f
             p.canvas.drawText(
-                "A counting aid, not a diagnosis. If movements change, call the maternity unit straight away.",
+                "LittleBean is a counting journal, not a medical device. It doesn’t monitor your baby or give medical advice.",
                 margin, footY, small,
             )
             p.canvas.drawText("Page $pageNo", pageW - margin - small.measureText("Page $pageNo"), footY, small)

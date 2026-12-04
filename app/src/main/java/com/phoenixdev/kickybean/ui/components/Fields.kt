@@ -9,15 +9,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TimePicker
@@ -32,8 +29,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.phoenixdev.kickybean.ui.theme.InputShape
 import com.phoenixdev.kickybean.ui.theme.Kick
@@ -76,32 +71,6 @@ fun PickerField(label: String, value: String?, placeholder: String, help: String
                 color = if (value != null) c.ink else c.muted,
             )
         }
-        if (help != null) FieldHelp(help)
-    }
-}
-
-@Composable
-fun PhoneField(label: String, value: String, onValueChange: (String) -> Unit, help: String?, placeholder: String) {
-    val c = Kick.colors
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        FieldLabel(label)
-        OutlinedTextField(
-            value = value,
-            onValueChange = { onValueChange(it.filter { ch -> ch.isDigit() || ch in "+ ()-#*" }.take(24)) },
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
-            placeholder = { Text(placeholder, style = MaterialTheme.typography.bodyLarge, color = c.muted) },
-            textStyle = MaterialTheme.typography.bodyLarge.copy(color = c.ink),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone, imeAction = ImeAction.Done),
-            shape = InputShape,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = c.card,
-                unfocusedContainerColor = c.card,
-                focusedBorderColor = c.link,
-                unfocusedBorderColor = c.muted,
-                cursorColor = c.ink,
-            ),
-        )
         if (help != null) FieldHelp(help)
     }
 }
@@ -175,27 +144,5 @@ fun ReminderTimeDialog(initial: LocalTime, is24h: Boolean, onPick: (LocalTime) -
         },
         confirmButton = { TextLink("Done", onClick = { onPick(LocalTime.of(state.hour, state.minute)); onDismiss() }) },
         dismissButton = { TextLink("Cancel", onClick = onDismiss, color = c.ink2) },
-    )
-}
-
-/** A text-entry dialog for the maternity unit's number. */
-@Composable
-fun PhoneDialog(initial: String?, onSave: (String) -> Unit, onDismiss: () -> Unit) {
-    val text = remember { androidx.compose.runtime.mutableStateOf(initial.orEmpty()) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        containerColor = Kick.colors.card,
-        title = { Text("Maternity unit", style = MaterialTheme.typography.headlineSmall) },
-        text = {
-            PhoneField(
-                label = "Phone number",
-                value = text.value,
-                onValueChange = { text.value = it },
-                help = "Called from the safety sheet. Leave empty to remove it.",
-                placeholder = "0161 496 0000",
-            )
-        },
-        confirmButton = { TextLink("Save", onClick = { onSave(text.value); onDismiss() }) },
-        dismissButton = { TextLink("Cancel", onClick = onDismiss, color = Kick.colors.ink2) },
     )
 }

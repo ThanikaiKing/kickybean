@@ -1,1 +1,1 @@
-KickyBean: Baby Kick Counter
+LittleBean: Baby Kick Counter

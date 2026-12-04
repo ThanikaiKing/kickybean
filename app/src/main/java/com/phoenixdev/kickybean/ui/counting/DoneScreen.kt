@@ -8,12 +8,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -21,19 +17,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.phoenixdev.kickybean.AppContainer
-import com.phoenixdev.kickybean.R
-import com.phoenixdev.kickybean.data.SessionRepository
-import com.phoenixdev.kickybean.domain.Comparison
 import com.phoenixdev.kickybean.domain.CountSession
 import com.phoenixdev.kickybean.domain.Feel
 import com.phoenixdev.kickybean.domain.Outcome
-import com.phoenixdev.kickybean.domain.Usual
 import com.phoenixdev.kickybean.ui.bean.Bean
 import com.phoenixdev.kickybean.ui.bean.BeanPose
 import com.phoenixdev.kickybean.ui.capitalised
 import com.phoenixdev.kickybean.ui.clockText
 import com.phoenixdev.kickybean.ui.components.AppBar
-import com.phoenixdev.kickybean.ui.components.BodyText
 import com.phoenixdev.kickybean.ui.components.CardStockButton
 import com.phoenixdev.kickybean.ui.components.Pills
 import com.phoenixdev.kickybean.ui.components.Push
@@ -43,9 +34,6 @@ import com.phoenixdev.kickybean.ui.components.TextLink
 import com.phoenixdev.kickybean.ui.kickViewModel
 import com.phoenixdev.kickybean.ui.minutesSpoken
 import com.phoenixdev.kickybean.ui.numberWord
-import com.phoenixdev.kickybean.ui.roundedMinutes
-import com.phoenixdev.kickybean.ui.safety.CallReason
-import com.phoenixdev.kickybean.ui.safety.CallSheet
 import com.phoenixdev.kickybean.ui.theme.TimerStyle
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -55,8 +43,6 @@ import kotlinx.coroutines.launch
 
 data class DoneUiState(
     val session: CountSession? = null,
-    val usualMs: Long? = null,
-    val unitPhone: String? = null,
     val feel: Feel? = null,
 )
 
@@ -68,11 +54,8 @@ class DoneViewModel(private val c: AppContainer, handle: SavedStateHandle) : Vie
     init {
         viewModelScope.launch {
             val session = c.sessions.byId(id)
-            val finished = c.sessions.finished()
             _state.value = DoneUiState(
                 session = session,
-                usualMs = SessionRepository.usual(finished, excludeId = id),
-                unitPhone = c.settings.current().unitPhone,
                 feel = session?.feel,
             )
         }
@@ -95,12 +78,11 @@ class DoneViewModel(private val c: AppContainer, handle: SavedStateHandle) : Vie
     }
 }
 
-/** Ten reached: Bean cheers, and the time sits beside your usual. The count is already stored. */
+/** Ten reached: Bean cheers and shows the time. The count is already stored. */
 @Composable
 fun DoneScreen(onSaved: () -> Unit, onDiscarded: (Long) -> Unit) {
     val vm = kickViewModel { DoneViewModel(it, createSavedStateHandle()) }
     val state by vm.state.collectAsStateWithLifecycle()
-    var sheet by remember { mutableStateOf(false) }
     val duration = state.session?.durationMs
 
     // Leaving keeps the count: it's saved already, only the feel is optional.
@@ -119,23 +101,6 @@ fun DoneScreen(onSaved: () -> Unit, onDiscarded: (Long) -> Unit) {
                 else "${numberWord(s.count).capitalised()} movements in ${minutesSpoken(duration)}.",
                 centered = true,
             )
-            val usual = state.usualMs
-            if (duration != null) {
-                val usualText = usual?.let { minutesSpoken(roundedMinutes(it).coerceAtLeast(1) * 60_000) }
-                val comparison = usual?.let { Usual.compare(duration, it) }
-                BodyText(
-                    when (comparison) {
-                        null -> stringResource(R.string.done_no_usual)
-                        Comparison.CLOSE -> stringResource(R.string.done_close, usualText!!)
-                        Comparison.QUICKER -> stringResource(R.string.done_quicker, usualText!!)
-                        Comparison.SLOWER -> stringResource(R.string.done_slower, usualText!!)
-                    },
-                    centered = true,
-                )
-                if (comparison == Comparison.SLOWER) {
-                    TextLink(stringResource(R.string.feel_different), onClick = { sheet = true })
-                }
-            }
             Pills(
                 legend = "How did they feel? (optional)",
                 options = listOf(Feel.STRONG to "Strong", Feel.GENTLE to "Gentle", Feel.USUAL to "Like usual"),
@@ -151,6 +116,4 @@ fun DoneScreen(onSaved: () -> Unit, onDiscarded: (Long) -> Unit) {
             }
         }
     }
-
-    if (sheet) CallSheet(CallReason.FeelsDifferent, state.unitPhone, onDismiss = { sheet = false })
 }

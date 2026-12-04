@@ -6,14 +6,12 @@ import com.phoenixdev.kickybean.AppContainer
 import com.phoenixdev.kickybean.data.prefs.Settings
 import com.phoenixdev.kickybean.domain.CountSession
 import com.phoenixdev.kickybean.domain.Outcome
-import com.phoenixdev.kickybean.reminders.Notifications
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -25,10 +23,8 @@ data class CountingUiState(
     val loading: Boolean = true,
     val session: CountSession = CountSession(),
     val now: Instant = Instant.EPOCH,
-    val unitPhone: String? = null,
     /** Bumped on every accepted tap; drives Bean's alternating kick. */
     val kicks: Int = 0,
-    val timedOut: Boolean = false,
     /** Set once a ten is stored; the screen then moves to "Ten reached". */
     val completedId: Long? = null,
     /** Set once the count is discarded; the screen then closes. */
@@ -40,7 +36,6 @@ data class CountingUiState(
 private data class Flags(
     val loading: Boolean = true,
     val kicks: Int = 0,
-    val timedOut: Boolean = false,
     val completedId: Long? = null,
     val closed: Boolean = false,
 )
@@ -63,38 +58,28 @@ class CountingViewModel(private val c: AppContainer) : ViewModel() {
     }
 
     val state: StateFlow<CountingUiState> =
-        combine(session, flags, ticker, settings) { s, f, now, prefs ->
+        combine(session, flags, ticker, settings) { s, f, now, _ ->
             CountingUiState(
                 loading = f.loading,
                 session = s,
                 now = now,
-                unitPhone = prefs.unitPhone,
                 kicks = f.kicks,
-                timedOut = f.timedOut,
                 completedId = f.completedId,
                 closed = f.closed,
             )
-        }.onEach { ui ->
-            // The foreground half of the two-hour check.
-            if (!ui.loading && ui.session.isTimedOut(ui.now)) timeOut(ui.now)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(1_000), CountingUiState())
 
     init {
         viewModelScope.launch {
             c.sessions.active()?.let { restored -> session.value = restored }
-            Notifications.cancelTwoHours(c.appContext)
             flags.update { it.copy(loading = false) }
         }
     }
 
     fun tap() {
-        if (flags.value.loading || flags.value.timedOut) return
+        if (flags.value.loading) return
         val now = c.clock.instant()
         val before = session.value
-        if (before.isTimedOut(now)) {
-            timeOut(now)
-            return
-        }
         val after = before.tap(now, guardOn = settings.value.doubleTapGuardOn)
         if (after === before) return // ignored: a double tap, or already at ten
         session.value = after
@@ -129,22 +114,7 @@ class CountingViewModel(private val c: AppContainer) : ViewModel() {
             session.value = s.discard(c.clock.instant())
             persist()
         }
-        c.twoHourAlarm.cancel()
         flags.update { it.copy(closed = true) }
-    }
-
-    fun timeoutHandled() {
-        c.pendingCallSheet.value = null
-    }
-
-    private fun timeOut(now: Instant) {
-        val s = session.value
-        if (!s.isOpen) return
-        session.value = s.timeOut(now)
-        flags.update { it.copy(timedOut = true) }
-        c.pendingCallSheet.value = null
-        persist()
-        c.twoHourAlarm.cancel()
     }
 
     /** Writes the latest state in order; the first write assigns the session's id. */
@@ -155,7 +125,6 @@ class CountingViewModel(private val c: AppContainer) : ViewModel() {
                 if (!current.isStarted) return@withLock
                 val id = c.sessions.write(current)
                 if (current.id == 0L) session.update { if (it.id == 0L) it.copy(id = id) else it }
-                c.twoHourAlarm.sync(session.value)
                 onSaved(id)
             }
         }

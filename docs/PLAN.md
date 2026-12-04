@@ -2,6 +2,9 @@
 
 An Android app (Kotlin, Jetpack Compose, Material 3) that helps a pregnant person count their baby's movements each day using the **time to 10** method, with **Bean**, a cut-paper jellybean baby, as the mascot and the counting button itself.
 
+> [!IMPORTANT]
+> **Since version 1.1 (LittleBean), the app is a counting journal, not a medical app.** Google Play rejected 1.0 because its health features count as Medical, which only organization developer accounts may publish. Version 1.1 removed the two-hour check, the call sheet and the maternity unit's number, and the "slower/quicker than your usual" verdicts. Where this plan describes those features, it records the original design, not the current app.
+
 Design board: [`design/index.html`](../design/index.html). Open it in a browser. The counting screen on it works.
 
 ---

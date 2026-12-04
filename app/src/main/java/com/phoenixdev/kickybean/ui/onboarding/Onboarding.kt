@@ -43,7 +43,6 @@ import com.phoenixdev.kickybean.ui.components.BodyText
 import com.phoenixdev.kickybean.ui.components.CardStockButton
 import com.phoenixdev.kickybean.ui.components.DueDateDialog
 import com.phoenixdev.kickybean.ui.components.KickIcons
-import com.phoenixdev.kickybean.ui.components.PhoneField
 import com.phoenixdev.kickybean.ui.components.PickerField
 import com.phoenixdev.kickybean.ui.components.Pills
 import com.phoenixdev.kickybean.ui.components.Push
@@ -68,7 +67,7 @@ fun WelcomeScreen(onNext: () -> Unit) {
             Push()
             BeanOnHill(BeanPose.Idle)
             ScreenHead("Hello, I’m Bean.", centered = true)
-            BodyText("I’ll help you count baby’s movements each day, from week 28.", centered = true)
+            BodyText("I’ll help you count baby’s movements and keep a record of each count.", centered = true)
             Push()
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 CardStockButton("Set up counting", onClick = onNext)
@@ -80,7 +79,6 @@ fun WelcomeScreen(onNext: () -> Unit) {
 
 data class SetupUiState(
     val dueDate: LocalDate? = null,
-    val phone: String = "",
     val slot: ReminderSlot? = ReminderSlot.EVENING,
     val accepted: Boolean = false,
     val saving: Boolean = false,
@@ -92,7 +90,6 @@ class SetupViewModel(private val c: AppContainer) : ViewModel() {
     val today: LocalDate get() = LocalDate.now(c.clock)
 
     fun setDueDate(date: LocalDate) = _state.update { it.copy(dueDate = date) }
-    fun setPhone(phone: String) = _state.update { it.copy(phone = phone) }
     fun setSlot(slot: ReminderSlot?) = _state.update { it.copy(slot = slot) }
     fun setAccepted(accepted: Boolean) = _state.update { it.copy(accepted = accepted) }
 
@@ -103,7 +100,6 @@ class SetupViewModel(private val c: AppContainer) : ViewModel() {
         _state.update { it.copy(saving = true) }
         viewModelScope.launch {
             c.settings.setDueDate(s.dueDate)
-            c.settings.setUnitPhone(s.phone)
             val slot = s.slot
             val reminderOn = slot != null && notificationsAllowed
             c.settings.setReminder(reminderOn, slot?.time)
@@ -141,13 +137,6 @@ fun SetupScreen(onBack: () -> Unit, onDone: () -> Unit) {
                 placeholder = "Choose a date",
                 help = "Shows your week on the Today screen.",
                 onClick = { pickDate = true },
-            )
-            PhoneField(
-                label = "Maternity unit phone",
-                value = state.phone,
-                onValueChange = vm::setPhone,
-                help = "So help is one tap away, day or night.",
-                placeholder = "0161 496 0000",
             )
             Pills(
                 legend = "Remind me each day",

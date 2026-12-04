@@ -3,8 +3,6 @@ package com.phoenixdev.kickybean.reminders
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ProcessLifecycleOwner
 import com.phoenixdev.kickybean.KickApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -36,29 +34,7 @@ class ReminderReceiver : BroadcastReceiver() {
     }
 }
 
-class TwoHourReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) {
-        val container = KickApp.container(context)
-        // Both read on the main thread, where onReceive runs.
-        val inForeground = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
-        if (inForeground && container.countingScreenVisible) return // That screen opens the call sheet itself.
-        runAsync {
-            val now = container.clock.instant()
-            val timedOut = container.sessions.timeOutStale(now).maxByOrNull { it.startedAt!! } ?: return@runAsync
-            if (inForeground) {
-                container.pendingCallSheet.value = timedOut.count
-            } else {
-                Notifications.showTwoHours(context, timedOut.count)
-            }
-        }
-    }
-
-    companion object {
-        const val EXTRA_SESSION_ID = "session_id"
-    }
-}
-
-/** Restores alarms after a reboot, an app update, or a clock or time-zone change. */
+/** Restores the daily reminder after a reboot, an app update, or a clock or time-zone change. */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
@@ -72,7 +48,6 @@ class BootReceiver : BroadcastReceiver() {
         runAsync {
             val settings = container.settings.current()
             if (settings.reminderEnabled) container.reminders.schedule(settings.reminderTime)
-            container.sessions.active()?.let { container.twoHourAlarm.sync(it) }
         }
     }
 }

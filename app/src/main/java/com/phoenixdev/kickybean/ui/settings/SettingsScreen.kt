@@ -35,7 +35,6 @@ import com.phoenixdev.kickybean.ui.components.DueDateDialog
 import com.phoenixdev.kickybean.ui.components.KickIcons
 import com.phoenixdev.kickybean.ui.components.KickSwitch
 import com.phoenixdev.kickybean.ui.components.ListRow
-import com.phoenixdev.kickybean.ui.components.PhoneDialog
 import com.phoenixdev.kickybean.ui.components.ReminderTimeDialog
 import com.phoenixdev.kickybean.ui.components.RowValue
 import com.phoenixdev.kickybean.ui.components.ScreenColumn
@@ -57,7 +56,6 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     val today: LocalDate get() = LocalDate.now(c.clock)
 
     fun setDueDate(date: LocalDate) = viewModelScope.launch { c.settings.setDueDate(date) }
-    fun setPhone(phone: String) = viewModelScope.launch { c.settings.setUnitPhone(phone) }
     fun setHaptics(on: Boolean) = viewModelScope.launch { c.settings.setHaptics(on) }
     fun setDoubleTapGuard(on: Boolean) = viewModelScope.launch { c.settings.setDoubleTapGuard(on) }
 
@@ -107,12 +105,6 @@ fun SettingsScreen(onShare: () -> Unit, onAbout: () -> Unit) {
                     showDivider = false,
                 ) { RowValue(due?.let(::longDateLabel) ?: "Add") }
 
-                ListRow(
-                    title = "Maternity unit",
-                    caption = "Called from the safety sheet",
-                    onClick = { dialog = "phone" },
-                ) { RowValue(s.unitPhone ?: "Add") }
-
                 val slot = ReminderSlot.of(s.reminderTime).name.lowercase().capitalised()
                 ListRow(
                     title = "Daily reminder",
@@ -151,14 +143,14 @@ fun SettingsScreen(onShare: () -> Unit, onAbout: () -> Unit) {
                 ) { KickSwitch(checked = s.doubleTapGuardOn, onCheckedChange = null) }
 
                 ListRow(
-                    title = "Share with my midwife",
-                    caption = "A PDF of every count",
+                    title = "Export PDF",
+                    caption = "A PDF of every count, to keep or share",
                     onClick = onShare,
                 ) { Icon(KickIcons.Share, contentDescription = null, tint = Kick.colors.muted) }
 
                 ListRow(
-                    title = "About counting and safety",
-                    caption = "When to call, what counts",
+                    title = "About LittleBean",
+                    caption = "How counting works, privacy and terms",
                     onClick = onAbout,
                 ) { Icon(KickIcons.Chevron, contentDescription = null, tint = Kick.colors.muted) }
             }
@@ -167,7 +159,6 @@ fun SettingsScreen(onShare: () -> Unit, onAbout: () -> Unit) {
 
     when (dialog) {
         "date" -> DueDateDialog(s.dueDate, vm.today, onPick = { vm.setDueDate(it) }, onDismiss = { dialog = null })
-        "phone" -> PhoneDialog(s.unitPhone, onSave = { vm.setPhone(it) }, onDismiss = { dialog = null })
         "time" -> ReminderTimeDialog(
             initial = s.reminderTime,
             is24h = is24h,

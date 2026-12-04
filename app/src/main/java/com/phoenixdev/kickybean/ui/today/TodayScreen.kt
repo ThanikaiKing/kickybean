@@ -10,10 +10,6 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -22,7 +18,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.phoenixdev.kickybean.R
 import com.phoenixdev.kickybean.data.prefs.ReminderSlot
 import com.phoenixdev.kickybean.domain.CountSession
-import com.phoenixdev.kickybean.domain.Gestation
 import com.phoenixdev.kickybean.domain.Outcome
 import com.phoenixdev.kickybean.ui.bean.BeanPose
 import com.phoenixdev.kickybean.ui.components.AlertBox
@@ -44,8 +39,6 @@ import com.phoenixdev.kickybean.ui.gestationLabel
 import com.phoenixdev.kickybean.ui.kickViewModel
 import com.phoenixdev.kickybean.ui.minutesShort
 import com.phoenixdev.kickybean.ui.roundedMinutes
-import com.phoenixdev.kickybean.ui.safety.CallReason
-import com.phoenixdev.kickybean.ui.safety.CallSheet
 import com.phoenixdev.kickybean.ui.timeLabel
 import java.time.LocalDate
 import java.time.ZoneId
@@ -60,7 +53,6 @@ fun TodayScreen(
     val vm = kickViewModel { TodayViewModel(it) }
     val state by vm.state.collectAsStateWithLifecycle()
     val is24h = DateFormat.is24HourFormat(LocalContext.current)
-    var sheet by remember { mutableStateOf<CallReason?>(null) }
 
     LaunchedEffect(discardedId) {
         val id = discardedId ?: return@LaunchedEffect
@@ -75,13 +67,7 @@ fun TodayScreen(
         }
         ScreenColumn {
             BeanOnHill(BeanPose.Idle)
-            Column {
-                ScreenHead(if (state.active != null) "Your count is still going." else "Ready when baby is.")
-                val g = state.gestation
-                if (g != null && g.weeks < Gestation.COUNTING_FROM_WEEK) {
-                    SmallText(stringResource(R.string.counting_from_week), Modifier.fillMaxWidth())
-                }
-            }
+            ScreenHead(if (state.active != null) "Your count is still going." else "Ready when baby is.")
             CardStockButton(
                 text = if (state.active != null) "Continue counting" else "Start counting",
                 onClick = onStartCounting,
@@ -94,16 +80,8 @@ fun TodayScreen(
                 }
                 else -> TodayWell(state, is24h, vm.zone)
             }
-            TextLink(
-                stringResource(R.string.feel_different),
-                onClick = { sheet = CallReason.FeelsDifferent },
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-            )
+            SmallText(stringResource(R.string.not_a_monitor), Modifier.fillMaxWidth())
         }
-    }
-
-    sheet?.let { reason ->
-        CallSheet(reason, state.settings.unitPhone, onDismiss = { sheet = null })
     }
 }
 
@@ -114,7 +92,7 @@ private fun TodayWell(state: TodayUiState, is24h: Boolean, zone: ZoneId) {
             if (state.loading) SkeletonBar(Modifier.width(120.dp))
             else WellValue(state.last?.let { lastCountText(it, state.today, zone) } ?: "Your first count shows here")
         }
-        WellRow("Your usual") {
+        WellRow("Typical time") {
             if (state.loading) SkeletonBar(Modifier.width(90.dp))
             else WellValue(state.usualMs?.let { "About ${roundedMinutes(it).coerceAtLeast(1)} min" } ?: "After 3 counts")
         }
@@ -139,6 +117,6 @@ fun lastCountText(s: CountSession, today: LocalDate, zone: ZoneId): String {
     val day = dayLabel(s.startedAt!!.atZone(zone).toLocalDate(), today)
     return when (s.outcome) {
         Outcome.COMPLETED -> "$day, ${minutesShort(s.durationMs ?: 0)}"
-        else -> "$day, ${s.count} in 2 h"
+        else -> "$day, ${s.count} of ${s.target}"
     }
 }

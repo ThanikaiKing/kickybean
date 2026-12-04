@@ -134,7 +134,7 @@ private fun SessionRow(
         onClick = onClick,
         showDivider = showDivider,
     ) {
-        RowValue(if (s.outcome == Outcome.COMPLETED) minutesShort(s.durationMs ?: 0) else "${s.count} in 2 h")
+        RowValue(if (s.outcome == Outcome.COMPLETED) minutesShort(s.durationMs ?: 0) else "${s.count} of ${s.target}")
         Icon(KickIcons.Chevron, contentDescription = null, tint = Kick.colors.muted)
     }
 }

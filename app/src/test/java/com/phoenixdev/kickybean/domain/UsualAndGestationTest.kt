@@ -29,14 +29,6 @@ class UsualTest {
         val newestFirst = listOf(1L, 2, 3, 4, 5, 6, 7, 100, 100, 100).map(::min)
         assertEquals(min(4), Usual.of(newestFirst))
     }
-
-    @Test
-    fun `comparison is close within a quarter or three minutes`() {
-        assertEquals(Comparison.CLOSE, Usual.compare(min(17), min(20)))
-        assertEquals(Comparison.CLOSE, Usual.compare(min(7), min(5)))
-        assertEquals(Comparison.QUICKER, Usual.compare(min(10), min(20)))
-        assertEquals(Comparison.SLOWER, Usual.compare(min(30), min(20)))
-    }
 }
 
 class GestationTest {

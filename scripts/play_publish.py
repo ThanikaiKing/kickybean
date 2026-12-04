@@ -1,4 +1,4 @@
-"""Upload KickyBean to Google Play: bundle, store listing, graphics and a track release.
+"""Upload LittleBean to Google Play: bundle, store listing, graphics and a track release.
 
 Everything happens in one Play "edit", which is validated and then committed (or discarded
 with --dry-run). Listing text and graphics come from fastlane/metadata/android/<lang>/.

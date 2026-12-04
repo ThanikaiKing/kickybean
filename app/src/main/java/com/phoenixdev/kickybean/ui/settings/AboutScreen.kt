@@ -28,8 +28,8 @@ import com.phoenixdev.kickybean.ui.components.TextLink
 import com.phoenixdev.kickybean.ui.theme.Kick
 
 /** Published from PRIVACY.md and TERMS.md by the Pages workflow; also set in Play Console. */
-const val PRIVACY_POLICY_URL = "https://thanikaiking.github.io/kickybean/privacy/"
-const val TERMS_URL = "https://thanikaiking.github.io/kickybean/terms/"
+const val PRIVACY_POLICY_URL = "https://thanikaiking.github.io/littlebean/privacy/"
+const val TERMS_URL = "https://thanikaiking.github.io/littlebean/terms/"
 
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
@@ -37,14 +37,13 @@ fun AboutScreen(onBack: () -> Unit) {
     // No browser installed is rare; ignore the tap rather than crash.
     val open: (String) -> Unit = { url -> runCatching { uriHandler.openUri(url) } }
     Column(Modifier.fillMaxSize()) {
-        AppBar(title = "About counting", navigationIcon = KickIcons.Back, navigationLabel = "Back", onNavigate = onBack)
+        AppBar(title = "About LittleBean", navigationIcon = KickIcons.Back, navigationLabel = "Back", onNavigate = onBack)
         ScreenColumn {
             Bean(BeanPose.Calm, Modifier.width(96.dp))
-            ScreenHead("Counting with Bean, and when to call.")
-            Section(R.string.about_when_title, R.string.about_when_body)
+            ScreenHead("Counting with Bean.")
+            Section(R.string.about_not_title, R.string.about_not_body)
             Section(R.string.about_what_title, R.string.about_what_body)
             Section(R.string.about_how_title, R.string.about_how_body)
-            Section(R.string.about_not_title, R.string.about_not_body)
             Section(R.string.about_privacy_title, R.string.about_privacy_body)
             // TextLink pads 12dp each side; pull the row left so the text lines up with the body.
             Row(Modifier.offset(x = (-12).dp)) {

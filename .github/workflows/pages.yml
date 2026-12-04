@@ -1,6 +1,6 @@
 name: Pages
 
-# Publishes the privacy policy and terms of use to https://thanikaiking.github.io/kickybean/
+# Publishes the privacy policy and terms of use to https://thanikaiking.github.io/littlebean/
 # from PRIVACY.md and TERMS.md. Play Console and the app link to these pages.
 
 on:

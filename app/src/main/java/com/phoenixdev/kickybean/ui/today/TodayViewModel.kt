@@ -20,7 +20,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.Duration
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -62,19 +61,6 @@ class TodayViewModel(private val c: AppContainer) : ViewModel() {
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TodayUiState())
 
     val zone: ZoneId get() = c.clock.zone
-
-    init {
-        // A count left running past two hours while the app was closed: close it, and if
-        // that happened within the last hour, open the call sheet.
-        viewModelScope.launch {
-            val now = c.clock.instant()
-            val changed = c.sessions.timeOutStale(now)
-            if (changed.isNotEmpty()) c.twoHourAlarm.cancel()
-            changed.filter { Duration.between(it.endedAt, now) < Duration.ofHours(1) }
-                .maxByOrNull { it.startedAt!! }
-                ?.let { c.pendingCallSheet.value = it.count }
-        }
-    }
 
     fun retry() = retry.value++
 

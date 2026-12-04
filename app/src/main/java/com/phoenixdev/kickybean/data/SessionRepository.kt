@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import java.time.Instant
 
 class SessionRepository(private val dao: SessionDao) {
 
@@ -50,15 +49,6 @@ class SessionRepository(private val dao: SessionDao) {
     suspend fun setOutcome(id: Long, outcome: Outcome) = writeLock.withLock { dao.setOutcome(id, outcome) }
 
     suspend fun setFeel(id: Long, feel: Feel?) = writeLock.withLock { dao.setFeel(id, feel) }
-
-    /** Marks any open session past its two-hour limit as timed out. Returns those it changed. */
-    suspend fun timeOutStale(now: Instant): List<CountSession> {
-        val changed = dao.allOpen().map { it.toDomain() }
-            .filter { it.isTimedOut(now) }
-            .map { it.timeOut(now) }
-        changed.forEach { write(it) }
-        return changed
-    }
 
     companion object {
         /** Durations of completed counts, newest first, optionally leaving one session out. */

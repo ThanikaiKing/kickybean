@@ -1,7 +1,7 @@
-Count your baby's movements each day, from week 28, with Bean: a calm little jellybean baby who is also the counting button.
+Count your baby's movements and keep a record of every count, with Bean: a calm little jellybean baby who is also the counting button.
 
 <b>How it works</b>
-Get comfortable, start a count, and tap Bean each time you feel a kick, roll, swish or flutter. Bean times how long it takes to feel ten movements. Over a few days you'll learn your baby's usual, and Bean shows it beside every count.
+Get comfortable, start a count, and tap Bean each time you feel a kick, roll, swish or flutter. Bean times how long it takes to feel ten movements and saves every count to your history.
 
 <b>Made for counting with your eyes closed</b>
 • One big tap target, with a buzz on each movement
@@ -9,21 +9,20 @@ Get comfortable, start a count, and tap Bean each time you feel a kick, roll, sw
 • Undo the last tap, or pause the count
 • A double-tap guard, so one movement counts once
 
-<b>Never silent when it matters</b>
-• If ten movements haven't been felt within two hours, Bean asks you to call your maternity unit, even if the app is in the background
-• "Movements feel different?" opens your unit's number at any time
-• Save your maternity unit's number once, and it's one tap away, day or night
-
-<b>See your pattern</b>
+<b>Your counts, in one place</b>
 • A 14-day chart of minutes to ten
 • Every count, with the time of each movement
-• Share a PDF of your counts with your midwife
+• Note how the movements felt: strong, gentle or like usual
+• Export a PDF of your counts to keep or share
+
+<b>A gentle daily reminder</b>
+Pick morning, afternoon or evening, and Bean will nudge you when it's time to count.
 
 <b>Private by design</b>
 No account, no ads, no analytics, and no internet access. Everything stays on your phone and is left out of cloud backup.
 
 <b>Open source</b>
-KickyBean's source code is public under the Apache 2.0 licence: https://github.com/ThanikaiKing/kickybean
+LittleBean's source code is public under the Apache 2.0 licence: https://github.com/ThanikaiKing/littlebean
 
 <b>Important</b>
-KickyBean is a counting aid. It is not a medical device and does not give medical advice. A normal count never replaces your own sense that something has changed. If your baby's movements slow down, stop or change, call your maternity unit or midwife straight away, day or night.
+LittleBean is a counting journal, not a medical device. It doesn't monitor your baby or give medical advice. If you're worried about your baby's movements, contact your midwife or doctor.

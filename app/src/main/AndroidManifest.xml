@@ -2,9 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Asked for when a reminder is switched on, and before the first count (two-hour check). -->
+    <!-- Asked for when the daily reminder is switched on. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Reschedules the daily reminder and any running two-hour check after a reboot. -->
+    <!-- Reschedules the daily reminder after a reboot. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- "Buzz on each tap". -->
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -36,9 +36,6 @@
 
         <receiver
             android:name=".reminders.ReminderReceiver"
-            android:exported="false" />
-        <receiver
-            android:name=".reminders.TwoHourReceiver"
             android:exported="false" />
         <receiver
             android:name=".reminders.BootReceiver"

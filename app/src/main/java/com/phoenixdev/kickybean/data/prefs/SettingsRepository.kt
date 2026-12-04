@@ -20,7 +20,6 @@ import java.time.LocalTime
 
 data class Settings(
     val dueDate: LocalDate? = null,
-    val unitPhone: String? = null,
     val reminderEnabled: Boolean = false,
     val reminderTime: LocalTime = ReminderSlot.EVENING.time,
     val hapticsOn: Boolean = true,
@@ -51,7 +50,8 @@ class SettingsRepository(context: Context) {
 
     private object Keys {
         val dueDate = stringPreferencesKey("due_date")
-        val unitPhone = stringPreferencesKey("unit_phone")
+        /** The maternity unit's number, stored by version 1.0 only. */
+        val removedUnitPhone = stringPreferencesKey("unit_phone")
         val reminderEnabled = booleanPreferencesKey("reminder_enabled")
         val reminderTime = stringPreferencesKey("reminder_time")
         val hapticsOn = booleanPreferencesKey("haptics_on")
@@ -65,7 +65,6 @@ class SettingsRepository(context: Context) {
         .map { p ->
             Settings(
                 dueDate = p[Keys.dueDate]?.let { runCatching { LocalDate.parse(it) }.getOrNull() },
-                unitPhone = p[Keys.unitPhone]?.takeIf { it.isNotBlank() },
                 reminderEnabled = p[Keys.reminderEnabled] ?: false,
                 reminderTime = p[Keys.reminderTime]?.let { runCatching { LocalTime.parse(it) }.getOrNull() }
                     ?: ReminderSlot.EVENING.time,
@@ -82,9 +81,9 @@ class SettingsRepository(context: Context) {
         if (date == null) it.remove(Keys.dueDate) else it[Keys.dueDate] = date.toString()
     }
 
-    suspend fun setUnitPhone(phone: String?) = store.edit {
-        val clean = phone?.trim().orEmpty()
-        if (clean.isEmpty()) it.remove(Keys.unitPhone) else it[Keys.unitPhone] = clean
+    /** Deletes settings that older versions stored and this one no longer uses. */
+    suspend fun dropRemovedSettings() {
+        if (store.data.first().contains(Keys.removedUnitPhone)) store.edit { it.remove(Keys.removedUnitPhone) }
     }
 
     suspend fun setReminder(enabled: Boolean, time: LocalTime? = null) = store.edit {

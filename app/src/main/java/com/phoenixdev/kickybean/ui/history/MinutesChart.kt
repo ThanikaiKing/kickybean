@@ -24,7 +24,7 @@ import com.phoenixdev.kickybean.ui.roundedMinutes
 import com.phoenixdev.kickybean.ui.shortDateLabel
 import com.phoenixdev.kickybean.ui.theme.Kick
 
-/** Fourteen days of minutes to ten, today in Ink, with a dashed "usual" line. */
+/** Fourteen days of minutes to ten, today in Ink, with a dashed "typical" line. */
 @Composable
 fun MinutesChart(days: List<ChartDay>, usualMs: Long?, modifier: Modifier = Modifier) {
     val c = Kick.colors
@@ -40,7 +40,7 @@ fun MinutesChart(days: List<ChartDay>, usualMs: Long?, modifier: Modifier = Modi
         } else {
             append("${counted.size} days counted, between ${counted.min().toInt()} and ${counted.max().toInt()} minutes. ")
             minutes.last()?.let { append("Today ${it.toInt()} minutes. ") }
-            usualMin?.let { append("Your usual is about ${it.toInt()} minutes.") }
+            usualMin?.let { append("Typical time about ${it.toInt()} minutes.") }
         }
     }
 
@@ -54,7 +54,7 @@ fun MinutesChart(days: List<ChartDay>, usualMs: Long?, modifier: Modifier = Modi
                 Canvas(Modifier.width(20.dp).height(2.dp)) {
                     drawLine(c.pearDeep, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), strokeWidth = size.height, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 4f)))
                 }
-                Text("  Usual, ${usualMin.toInt()} min", style = MaterialTheme.typography.labelMedium, color = c.ink2)
+                Text("  Typical, ${usualMin.toInt()} min", style = MaterialTheme.typography.labelMedium, color = c.ink2)
             }
         }
         Canvas(Modifier.fillMaxWidth().height(140.dp)) {

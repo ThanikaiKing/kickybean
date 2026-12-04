@@ -76,7 +76,7 @@ fun ExportScreen(onBack: () -> Unit) {
     val is24h = DateFormat.is24HourFormat(context)
 
     Column(Modifier.fillMaxSize()) {
-        AppBar(title = "Share with my midwife", navigationIcon = KickIcons.Back, navigationLabel = "Back", onNavigate = onBack)
+        AppBar(title = "Export PDF", navigationIcon = KickIcons.Back, navigationLabel = "Back", onNavigate = onBack)
         ScreenColumn {
             if (state.error) {
                 AlertBox(
@@ -85,10 +85,10 @@ fun ExportScreen(onBack: () -> Unit) {
                 )
             } else {
                 ScreenHead("A PDF of every count.")
-                BodyText("It lists each count’s date and time, how long ten took, and how the movements felt, so your midwife can see your pattern.")
+                BodyText("It lists each count’s date and time, how long ten took, and how the movements felt. Keep it, or share it with anyone you choose.")
                 when {
                     state.loading -> SkeletonBar()
-                    state.sessions.isEmpty() -> BodyText("There are no counts to share yet.")
+                    state.sessions.isEmpty() -> BodyText("There are no counts to export yet.")
                     else -> {
                         val first = state.sessions.minOf { it.startedAt!! }.atZone(java.time.ZoneId.systemDefault()).toLocalDate()
                         val n = state.sessions.size

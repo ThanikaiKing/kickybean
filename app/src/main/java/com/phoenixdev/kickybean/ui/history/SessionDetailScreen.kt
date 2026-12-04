@@ -78,7 +78,7 @@ fun SessionDetailScreen(onBack: () -> Unit) {
             }
             ScreenHead(
                 if (s.outcome == Outcome.COMPLETED) "Ten movements in ${minutesSpoken(s.durationMs ?: 0)}."
-                else "${countWord(s.count).capitalised()} in two hours.",
+                else "${countWord(s.count).capitalised()} of ${s.target}.",
             )
             Well {
                 WellRow("Started") { WellValue(timeLabel(start.toLocalTime(), is24h)) }

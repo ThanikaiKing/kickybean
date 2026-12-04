@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "KickyBean"
+rootProject.name = "LittleBean"
 include(":app")
  
