@@ -36,7 +36,7 @@ In CI, set the `KICK_KEYSTORE_FILE`, `KICK_KEYSTORE_PASSWORD`, `KICK_KEY_ALIAS` 
 
 - [ ] **Clinical review.** A midwife or obstetrician has reviewed the safety copy in `strings.xml` and the safety rules in `docs/PLAN.md` §1.
 - [ ] **Testing requirement.** New personal developer accounts must run a closed test with at least 12 testers for 14 days before applying for production. Check the current rule in Play Console.
-- [ ] **Privacy policy URL:** `https://github.com/ThanikaiKing/kickybean/blob/main/PRIVACY.md`
+- [ ] **Privacy policy URL:** `https://thanikaiking.github.io/kickybean/privacy/` (terms: `/terms/`). Edit `PRIVACY.md` or `TERMS.md`; the Pages workflow republishes on push to main. The app's About screen links to both pages (`AboutScreen.kt`).
 - [ ] **Data safety:** no data collected, no data shared. The app has no internet permission. Data stays on the device and the user can delete it by uninstalling.
 - [ ] **Health apps declaration** (App content): tick the features that apply (pregnancy and maternal health tracking). The app is not a medical device and makes no diagnostic claims.
 - [ ] **Ads:** none. **Target audience:** 18 and over. **Content rating:** complete the questionnaire (no objectionable content).

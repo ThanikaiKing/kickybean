@@ -32,3 +32,6 @@ keystore.properties
 
 # Hallmark design tool state
 /.hallmark/
+
+# GitHub Pages build output (scripts/build_site.py)
+/_site/

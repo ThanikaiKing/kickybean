@@ -18,7 +18,7 @@ A calm, private Android app for counting your baby's movements each day, from we
 
 ## Privacy
 
-Everything stays on your phone. There's no account, no analytics, no ads, and no internet permission. Counts are excluded from cloud backup. See [PRIVACY.md](PRIVACY.md).
+Everything stays on your phone. There's no account, no analytics, no ads, and no internet permission. Counts are excluded from cloud backup. Read the [privacy policy](https://thanikaiking.github.io/kickybean/privacy/) and [terms of use](https://thanikaiking.github.io/kickybean/terms/); their sources are [PRIVACY.md](PRIVACY.md) and [TERMS.md](TERMS.md), published to GitHub Pages by `.github/workflows/pages.yml`.
 
 ## Building
 

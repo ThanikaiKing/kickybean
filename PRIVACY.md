@@ -2,7 +2,7 @@
 
 _Last updated: 4 December 2026_
 
-This policy covers the KickyBean Android app.
+This policy covers the KickyBean Android app, published on Google Play by PhoenixDev Interactive. Using the app is also covered by the [terms of use](https://thanikaiking.github.io/kickybean/terms/).
 
 ## The short version
 
@@ -44,4 +44,4 @@ KickyBean is a counting aid, not a medical device, and it doesn't give medical a
 
 ## Changes and contact
 
-Changes to this policy are published in this file, with the date above updated. Questions: open an issue at https://github.com/ThanikaiKing/kickybean/issues.
+Changes to this policy are published at https://thanikaiking.github.io/kickybean/privacy/, with the date above updated. Questions: email phoenixdevinteractive@gmail.com, or open an issue at https://github.com/ThanikaiKing/kickybean/issues.

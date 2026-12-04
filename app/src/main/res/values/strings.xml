@@ -33,6 +33,8 @@
     <string name="about_not_body">KickyBean is a counting aid. It can’t tell you that your baby is well, and a normal count never replaces your own sense that something has changed. Always follow the advice of your midwife or doctor.</string>
     <string name="about_privacy_title">Your data</string>
     <string name="about_privacy_body">Everything stays on this phone. There’s no account and no analytics. Counts leave the phone only when you share a PDF yourself.</string>
+    <string name="about_privacy_link">Privacy policy</string>
+    <string name="about_terms_link">Terms of use</string>
     <string name="about_credits">Type is Chillax by the Indian Type Foundry, from Fontshare.</string>
 
     <!-- Notifications -->
