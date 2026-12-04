@@ -28,7 +28,7 @@ In CI, set the `KICK_KEYSTORE_FILE`, `KICK_KEYSTORE_PASSWORD`, `KICK_KEY_ALIAS` 
    ```bash
    ./gradlew clean testDebugUnitTest lintRelease bundleRelease
    ```
-   Upload `app/build/outputs/bundle/release/app-release.aab`.
+   Upload with `python scripts/play_publish.py --sa <service-account.json> --track internal` (add `--dry-run` first). Use `--track alpha` for closed testing; while the app is still a draft, Play only accepts `--status draft` there.
 4. Install a release build on a real phone and do a full count to ten before promoting it. R8 shrinking only runs in release builds.
 5. Tag the commit: `git tag v1.0 && git push origin v1.0`.
 
@@ -42,7 +42,7 @@ In CI, set the `KICK_KEYSTORE_FILE`, `KICK_KEYSTORE_PASSWORD`, `KICK_KEY_ALIAS` 
 - [ ] **Ads:** none. **Target audience:** 18 and over. **Content rating:** complete the questionnaire (no objectionable content).
 - [ ] **Category:** Health & Fitness, or Parenting.
 - [ ] **Store listing:** copy is in `fastlane/metadata/android/en-US/`. Add at least two phone screenshots, a 512×512 icon and a 1024×500 feature graphic.
-- [ ] **App name:** the listing title is "KickyBean: Baby Kick Counter". The launcher name comes from `app_name` in `strings.xml`.
+- [ ] **App name:** the listing title is "KickyBean: Baby Kick Counter". The launcher name is "KickyBean" (`app_name` in `strings.xml`); the listing title adds "Baby Kick Counter" so people searching for it find the app.
 
 ## 4. Manual tests that unit tests can't cover
 

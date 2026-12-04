@@ -2,7 +2,7 @@
 
 _Last updated: 4 December 2026_
 
-This policy covers the KickyBean (Baby Kick Counter) Android app.
+This policy covers the KickyBean Android app.
 
 ## The short version
 

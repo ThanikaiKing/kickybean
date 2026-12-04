@@ -18,13 +18,13 @@ fun signingValue(key: String, env: String): String? =
     keystoreProps.getProperty(key) ?: providers.environmentVariable(env).orNull
 
 android {
-    namespace = "com.phoenixdev.babykickcounter"
+    namespace = "com.phoenixdev.kickybean"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.phoenixdev.babykickcounter"
+        applicationId = "com.phoenixdev.kickybean"
         minSdk = 28
         targetSdk = 36
         versionCode = 1

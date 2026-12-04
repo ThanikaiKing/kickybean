@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Baby Kick Counter</string>
+    <string name="app_name">KickyBean</string>
 
     <!--
         SAFETY COPY. Every string in this block must be reviewed by a midwife or
@@ -30,7 +30,7 @@
     <string name="about_when_title">When to call your maternity unit</string>
     <string name="about_when_body">Call straight away, day or night, if baby’s movements slow down, stop, or change in pattern. Don’t wait to count, and don’t wait until tomorrow. If you haven’t felt ten movements in two hours, Bean will ask you to call. You will never be wasting anyone’s time.</string>
     <string name="about_not_title">Bean is not a diagnosis</string>
-    <string name="about_not_body">Baby Kick Counter is a counting aid. It can’t tell you that your baby is well, and a normal count never replaces your own sense that something has changed. Always follow the advice of your midwife or doctor.</string>
+    <string name="about_not_body">KickyBean is a counting aid. It can’t tell you that your baby is well, and a normal count never replaces your own sense that something has changed. Always follow the advice of your midwife or doctor.</string>
     <string name="about_privacy_title">Your data</string>
     <string name="about_privacy_body">Everything stays on this phone. There’s no account and no analytics. Counts leave the phone only when you share a PDF yourself.</string>
     <string name="about_credits">Type is Chillax by the Indian Type Foundry, from Fontshare.</string>

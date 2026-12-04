@@ -120,7 +120,7 @@ Exclude the DB from cloud backup in `data_extraction_rules.xml` / `backup_rules.
 Single activity, Compose, MVVM with unidirectional state.
 
 ```
-com.phoenixdev.babykickcounter
+com.phoenixdev.kickybean
 ├── MainActivity.kt
 ├── KickApp.kt                     // Application, DI root
 ├── data/
