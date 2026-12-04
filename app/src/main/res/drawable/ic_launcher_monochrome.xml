@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from Bean's SVG symbol in design/index.html (viewBox 200 x 220). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="0.28" android:scaleY="0.28" android:translateX="25.72" android:translateY="22.36">
+        <group android:rotation="24" android:pivotX="38" android:pivotY="148">
+            <path android:fillColor="#000000" android:pathData="M28,148 a10,15 0 1,0 20,0 a10,15 0 1,0 -20,0 z" />
+        </group>
+        <group android:rotation="-24" android:pivotX="164" android:pivotY="150">
+            <path android:fillColor="#000000" android:pathData="M154,150 a10,15 0 1,0 20,0 a10,15 0 1,0 -20,0 z" />
+        </group>
+        <path android:fillColor="#000000" android:fillType="evenOdd" android:pathData="M98,34 C144,30 172,64 170,104 C169,122 157,129 159,147 C161,174 136,196 100,196 C58,196 30,166 32,120 C34,74 56,37 98,34 Z M73,108 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 z M115,108 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 z M92,126 Q101,138 110,126 Q101,132 92,126 z" />
+        <path android:fillColor="#000000" android:pathData="M58,204 a18,11 0 1,0 36,0 a18,11 0 1,0 -36,0 z" />
+        <path android:fillColor="#000000" android:pathData="M106,204 a18,11 0 1,0 36,0 a18,11 0 1,0 -36,0 z" />
+        <path android:fillColor="#00000000" android:strokeColor="#000000" android:strokeWidth="6" android:strokeLineCap="round" android:pathData="M100,35 C93,22 102,11 113,14 C122,17 121,29 111,30 C105,30 104,24 109,22" />
+    </group>
+</vector>

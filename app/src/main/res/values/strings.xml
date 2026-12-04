@@ -1,3 +1,48 @@
 <resources>
-    <string name="app_name">Baby Kick counter</string>
+    <string name="app_name">Baby Kick Counter</string>
+
+    <!--
+        SAFETY COPY. Every string in this block must be reviewed by a midwife or
+        obstetrician before release (docs/PLAN.md §1).
+    -->
+    <string name="call_sheet_title">Call your maternity unit now.</string>
+    <string name="call_sheet_timed_out">Two hours, and %1$s. Fewer movements than usual can mean baby needs checking. Don’t wait until tomorrow.</string>
+    <string name="call_sheet_feel_different">If baby’s movements have slowed down, stopped, or feel different, call now, day or night. Don’t wait to count to ten, and don’t wait until tomorrow.</string>
+    <string name="call_sheet_no_number">Add your unit’s number in Settings so it’s ready next time.</string>
+    <string name="call_sheet_already_called">I’ve already called</string>
+    <string name="call_unit">Call maternity unit</string>
+    <string name="call_your_unit">Call your maternity unit</string>
+    <string name="two_hours_notification_text">Two hours, and %1$s. Fewer movements than usual can mean baby needs checking. Call now.</string>
+    <string name="feel_different">Movements feel different?</string>
+    <string name="disclaimer_short">Bean helps you learn your baby’s pattern. Bean never replaces your midwife.</string>
+    <string name="disclaimer_accept">I understand Bean is a counting aid, not medical advice. If movements change, I’ll call my maternity unit straight away.</string>
+    <string name="counting_from_week">Counting is suggested from week 28.</string>
+    <string name="done_slower">Slower than your usual of about %1$s. If movements feel different to you, call your maternity unit.</string>
+    <string name="done_close">Close to your usual of about %1$s.</string>
+    <string name="done_quicker">Quicker than your usual of about %1$s.</string>
+    <string name="done_no_usual">Your usual shows here after three counts.</string>
+    <string name="counting_hint">Hiccups don’t count. Everything else does.</string>
+
+    <string name="about_what_title">What counts</string>
+    <string name="about_what_body">Kicks, rolls, swishes, jabs and flutters all count. Hiccups don’t. Lie on your left side or sit comfortably, at a time of day when baby is usually active, and tap Bean each time you feel a movement.</string>
+    <string name="about_how_title">How time to ten works</string>
+    <string name="about_how_body">Bean times how long it takes to feel ten movements. Most babies get there well within two hours. Over a few days you’ll learn your baby’s usual, and Bean shows it beside each count. Pauses aren’t counted in the time.</string>
+    <string name="about_when_title">When to call your maternity unit</string>
+    <string name="about_when_body">Call straight away, day or night, if baby’s movements slow down, stop, or change in pattern. Don’t wait to count, and don’t wait until tomorrow. If you haven’t felt ten movements in two hours, Bean will ask you to call. You will never be wasting anyone’s time.</string>
+    <string name="about_not_title">Bean is not a diagnosis</string>
+    <string name="about_not_body">Baby Kick Counter is a counting aid. It can’t tell you that your baby is well, and a normal count never replaces your own sense that something has changed. Always follow the advice of your midwife or doctor.</string>
+    <string name="about_privacy_title">Your data</string>
+    <string name="about_privacy_body">Everything stays on this phone. There’s no account and no analytics. Counts leave the phone only when you share a PDF yourself.</string>
+    <string name="about_credits">Type is Chillax by the Indian Type Foundry, from Fontshare.</string>
+
+    <!-- Notifications -->
+    <string name="channel_reminders">Daily reminder</string>
+    <string name="channel_reminders_desc">A nudge at your chosen time to count baby’s movements.</string>
+    <string name="channel_safety">Two-hour check</string>
+    <string name="channel_safety_desc">Tells you to call your maternity unit if ten movements haven’t been felt in two hours.</string>
+    <string name="reminder_title">Bean’s ready when baby is.</string>
+    <string name="reminder_text">Time for today’s count.</string>
+
+    <string name="close">Close</string>
+    <string name="no_dialer">This phone can’t open a dialer. Call %1$s from another phone.</string>
 </resources>
