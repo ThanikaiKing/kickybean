@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baby Kick Counter: the design board, with Bean</title>
+<meta name="description" content="Screens, states, mascot and tokens for Baby Kick Counter, an Android app that counts baby's movements to ten with Bean.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./board.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" class="visually-hidden">
+  <defs>
+    <filter id="cut" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="11" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="bean" viewBox="0 0 200 220">
+      <g style="display: var(--ad, inline)">
+        <ellipse cx="38" cy="148" rx="10" ry="15" transform="rotate(24 38 148)" style="fill: var(--color-blush-deep)"/>
+        <ellipse cx="164" cy="150" rx="10" ry="15" transform="rotate(-24 164 150)" style="fill: var(--color-blush-deep)"/>
+      </g>
+      <g style="display: var(--au, none)">
+        <ellipse cx="34" cy="90" rx="10" ry="16" transform="rotate(-28 34 90)" style="fill: var(--color-blush-deep)"/>
+        <ellipse cx="168" cy="88" rx="10" ry="16" transform="rotate(28 168 88)" style="fill: var(--color-blush-deep)"/>
+      </g>
+      <path filter="url(#cut)" d="M98 34 C144 30 172 64 170 104 C169 122 157 129 159 147 C161 174 136 196 100 196 C58 196 30 166 32 120 C34 74 56 37 98 34 Z" style="fill: var(--color-blush)"/>
+      <g style="transform: rotate(var(--kick-l, 0deg)); transform-origin: 96px 160px; transition: transform var(--kick-dur, 260ms) var(--ease-spring)">
+        <ellipse cx="76" cy="204" rx="18" ry="11" style="fill: var(--color-blush-deep)"/>
+      </g>
+      <g style="transform: rotate(var(--kick-r, 0deg)); transform-origin: 104px 160px; transition: transform var(--kick-dur, 260ms) var(--ease-spring)">
+        <ellipse cx="124" cy="204" rx="18" ry="11" style="fill: var(--color-blush-deep)"/>
+      </g>
+      <ellipse cx="72" cy="72" rx="17" ry="8" transform="rotate(-38 72 72)" style="fill: var(--color-blush-hi)"/>
+      <path d="M100 35 C93 22 102 11 113 14 C122 17 121 29 111 30 C105 30 104 24 109 22" style="fill: none; stroke: var(--color-ink); stroke-width: 4; stroke-linecap: round"/>
+      <g style="display: var(--eo, inline)">
+        <circle cx="80" cy="108" r="6" style="fill: var(--color-ink)"/>
+        <circle cx="122" cy="108" r="6" style="fill: var(--color-ink)"/>
+        <circle cx="82" cy="105.5" r="1.8" style="fill: var(--color-card)"/>
+        <circle cx="124" cy="105.5" r="1.8" style="fill: var(--color-card)"/>
+      </g>
+      <g style="display: var(--eh, none); fill: none; stroke: var(--color-ink); stroke-width: 4; stroke-linecap: round">
+        <path d="M72 111 Q80 100 88 111"/>
+        <path d="M114 111 Q122 100 130 111"/>
+      </g>
+      <g style="display: var(--ec, none); fill: none; stroke: var(--color-ink); stroke-width: 4; stroke-linecap: round">
+        <path d="M72 106 Q80 115 88 106"/>
+        <path d="M114 106 Q122 115 130 106"/>
+      </g>
+      <ellipse cx="66" cy="128" rx="10" ry="6" style="fill: var(--color-accent-3); opacity: 0.45"/>
+      <ellipse cx="136" cy="128" rx="10" ry="6" style="fill: var(--color-accent-3); opacity: 0.45"/>
+      <path d="M93 127 Q101 136 109 127" style="display: var(--ms, inline); fill: none; stroke: var(--color-ink); stroke-width: 3.5; stroke-linecap: round"/>
+      <path d="M91 126 Q101 146 111 126 Z" style="display: var(--mo, none); fill: var(--color-ink)"/>
+      <path d="M96 131 Q101 134 106 131" style="display: var(--mc, none); fill: none; stroke: var(--color-ink); stroke-width: 3.5; stroke-linecap: round"/>
+      <g style="display: var(--zz, none); fill: var(--color-muted); font-family: var(--font-display); font-weight: 600">
+        <text x="150" y="56" font-size="24">z</text>
+        <text x="170" y="34" font-size="17">z</text>
+      </g>
+    </symbol>
+
+    <symbol id="i-today" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M6 20v-8M12 20V5M18 20v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></g></symbol>
+    <symbol id="i-foot" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="12" cy="15.5" rx="5" ry="6.5"/><circle cx="7.6" cy="6.6" r="1.9"/><circle cx="12" cy="4.6" r="2.1"/><circle cx="16.4" cy="6.6" r="1.9"/></g></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="container bar__in">
+    <a class="mark" href="#main" aria-label="Baby Kick Counter, back to the top">
+      <svg class="bean" aria-hidden="true" focusable="false"><use href="#bean"/></svg>
+      Baby Kick Counter
+    </a>
+    <nav aria-label="Board sections">
+      <ul>
+        <li><a href="#bean-moods">Bean</a></li>
+        <li><a href="#screens">Screens</a></li>
+        <li><a href="#states">States</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="container open" aria-labelledby="open-h">
+    <div class="open__text">
+      <h1 id="open-h">Ten kicks, counted with Bean.</h1>
+      <p class="lead">A calm Android kick counter, built around one big tap.</p>
+      <dl class="how">
+        <div><dt>1</dt><dd><b>Tap Bean each time baby moves</b><span>Kicks, rolls, swishes and flutters all count.</span></dd></div>
+        <div><dt>2</dt><dd><b>The count stops at ten</b><span>History keeps how long ten took, day by day.</span></dd></div>
+        <div><dt>3</dt><dd><b>Two hours and no ten?</b><span>Bean puts your maternity unit one tap away.</span></dd></div>
+      </dl>
+    </div>
+
+    <div class="open__stage">
+      <div class="screen" data-live>
+        <div class="appbar">
+          <button class="icon-btn" type="button" aria-label="End count" data-reset><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+          <span class="appbar__title" data-title>Counting</span>
+          <span class="counter__clock" data-clock aria-label="Time counting">00:00</span>
+        </div>
+        <div class="screen__body" data-panel="count">
+          <p class="tally" aria-hidden="true"><b data-num>0</b><span>of 10</span></p>
+          <button class="tap" type="button" data-tap aria-describedby="live-help">
+            <svg class="bean" aria-hidden="true" focusable="false"><use href="#bean"/></svg>
+            <span class="tap__label">Tap Bean when baby moves</span>
+          </button>
+          <ol class="feet" aria-label="Movements counted">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li>
+          </ol>
+          <p class="small" id="live-help">Hiccups don’t count. Everything else does.</p>
+          <div class="btn-row push">
+            <button class="btn" type="button" data-undo disabled><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>Undo last</button>
+            <button class="btn" type="button" data-pause disabled><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span data-pause-label>Pause</span></button>
+          </div>
+          <p class="visually-hidden" role="status" data-status></p>
+        </div>
+        <div class="screen__body screen__body--center" data-panel="done" hidden>
+          <svg class="bean" data-pose="cheer" style="width: 180px; height: 198px" aria-hidden="true" focusable="false"><use href="#bean"/></svg>
+          <h2 class="screen__head" data-done-text>Ten movements.</h2>
+          <fieldset class="pills" style="justify-content: center">
+            <legend>How did they feel? (optional)</legend>
+            <input type="radio" name="live-feel" id="lf-st" value="strong"><label for="lf-st">Strong</label>
+            <input type="radio" name="live-feel" id="lf-ge" value="gentle"><label for="lf-ge">Gentle</label>
+            <input type="radio" name="live-feel" id="lf-us" value="usual"><label for="lf-us">Like usual</label>
+          </fieldset>
+          <div class="stack push"><button class="btn btn--primary" type="button" data-again>Count again</button></div>
+        </div>
+      </div>
+      <p class="note">This screen works. Tap Bean ten times; the board doesn’t save counts, the app will.</p>
+    </div>
+  </section>
+
+  <section class="cast" id="bean-moods" aria-labelledby="cast-h">
+    <div class="container">
+      <div class="block__head">
+        <h2 id="cast-h">Bean, in five moods</h2>
+        <p>Cut from blush paper and lit from the top left. Each mood has one job in the app.</p>
+      </div>
+      <ul class="cast__row">
+        <li><svg class="bean" aria-hidden="true" focusable="false"><use href="#bean"/></svg><b>Idle</b><span>On Today, waiting for the next count</span></li>
+        <li><svg class="bean" data-pose="kick-r" aria-hidden="true" focusable="false"><use href="#bean"/></svg><b>Kicking</b><span>On every tap, one foot then the other</span></li>
+        <li><svg class="bean" data-pose="cheer" aria-hidden="true" focusable="false"><use href="#bean"/></svg><b>Cheering</b><span>When the count reaches ten</span></li>
+        <li><svg class="bean" data-pose="sleepy" aria-hidden="true" focusable="false"><use href="#bean"/></svg><b>Sleepy</b><span>While history is still empty</span></li>
+        <li><svg class="bean" data-pose="calm" aria-hidden="true" focusable="false"><use href="#bean"/></svg><b>Calm</b><span>On the call sheet, steady and never alarmed</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="screens" aria-labelledby="screens-h">
+    <div class="container">
+      <div class="block__head">
+        <h2 id="screens-h">Eight screens, one thumb</h2>
+        <p>From first launch to the call that matters. Times, dates and numbers on these screens are sample data.</p>
+      </div>
+
+      <div class="screens">
+
+        <figure class="shot">
+          <div class="screen">
+            <div class="appbar"><span class="appbar__meta">1 of 2</span></div>
+            <div class="screen__body screen__body--center">
+              <div class="hill"><svg class="bean" aria-hidden="true" focusable="false"><use href="#bean"/></svg></div>
+              <h3>Hello, I’m Bean.</h3>
+              <p>I’ll help you count baby’s movements each day, from week 28.</p>
+              <div class="stack push">
+                <button class="btn btn--primary" type="button">Set up counting</button>
+                <p class="small">Bean helps you learn your baby’s pattern. Bean never replaces your midwife.</p>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>Welcome</b><span>First launch, Bean says hello</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="screen">
+            <div class="appbar appbar--back">
+              <button class="icon-btn" type="button" aria-label="Back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+              <span class="appbar__meta">2 of 2</span>
+            </div>
+            <div class="screen__body">
+              <h3>Two things, then we’re ready.</h3>
+              <div class="field">
+                <label for="due">Due date</label>
+                <input class="input" id="due" name="due" type="date" value="2027-02-06" autocomplete="off" aria-describedby="due-help">
+                <span class="field__help" id="due-help">Shows your week on the Today screen.</span>
+              </div>
+              <div class="field">
+                <label for="unit">Maternity unit phone</label>
+                <input class="input" id="unit" name="unit" type="tel" inputmode="tel" autocomplete="tel" placeholder="0161 496 0000" aria-describedby="unit-help">
+                <span class="field__help" id="unit-help">So help is one tap away, day or night.</span>
+              </div>
+              <fieldset class="pills">
+                <legend>Remind me each day</legend>
+                <input type="radio" name="remind" id="r-am" value="morning"><label for="r-am">Morning</label>
+                <input type="radio" name="remind" id="r-pm" value="afternoon"><label for="r-pm">Afternoon</label>
+                <input type="radio" name="remind" id="r-ev" value="evening" checked><label for="r-ev">Evening</label>
+              </fieldset>
+              <div class="stack push"><button class="btn btn--primary" type="button">Finish setup</button></div>
+            </div>
+          </div>
+          <figcaption><b>Setup</b><span>Due date, the unit’s number, a reminder</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="screen">
+            <div class="appbar">
+              <span class="appbar__title">Today</span>
+              <span class="appbar__meta">30 weeks, 5 days</span>
+            </div>
+            <div class="screen__body">
+              <div class="hill"><svg class="bean" aria-hidden="true" focusable="false"><use href="#bean"/></svg></div>
+              <h3>Ready when baby is.</h3>
+              <button class="btn btn--primary" type="button">Start counting</button>
+              <div class="well">
+                <dl>
+                  <dt>Last count</dt><dd>Yesterday, 18 min</dd>
+                  <dt>Your usual</dt><dd>About 20 min</dd>
+                  <dt>Reminder</dt><dd>Evening, 19:30</dd>
+                </dl>
+              </div>
+              <button class="btn btn--text" type="button">Movements feel different?</button>
+            </div>
+            <nav class="tabs" aria-label="App">
+              <a href="#screens" aria-current="page"><span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-today"/></svg></span>Today</a>
+              <a href="#screens"><span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg></span>History</a>
+              <a href="#screens"><span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></span>Settings</a>
+            </nav>
+          </div>
+          <figcaption><b>Today</b><span>One action, and how today compares</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="screen">
+            <div class="appbar">
+              <button class="icon-btn" type="button" aria-label="End count"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+              <span class="appbar__title">Counting</span>
+              <span class="counter__clock">12:40</span>
+            </div>
+            <div class="screen__body">
+              <p class="tally"><b>7</b><span>of 10</span></p>
+              <button class="tap" type="button">
+                <svg class="bean" data-pose="kick-r" aria-hidden="true" focusable="false"><use href="#bean"/></svg>
+                <span class="tap__label">Tap Bean when baby moves</span>
+              </button>
+              <ol class="feet" aria-label="7 of 10 movements counted">
+                <li class="on"><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li class="on"><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li class="on"><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li class="on"><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li class="on"><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li class="on"><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li class="on"><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li><li><svg class="icon" aria-hidden="true"><use href="#i-foot"/></svg></li>
+              </ol>
+              <p class="small">Hiccups don’t count. Everything else does.</p>
+              <div class="btn-row push">
+                <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>Undo last</button>
+                <button class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>Pause</button>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>Counting</b><span>Bean is the button; the feet fill to ten</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="screen">
+            <div class="appbar"><span class="appbar__title">Done</span><span class="counter__clock">17:02</span></div>
+            <div class="screen__body screen__body--center">
+              <svg class="bean" data-pose="cheer" style="width: 170px; height: 187px" aria-hidden="true" focusable="false"><use href="#bean"/></svg>
+              <h3>Ten movements in 17 minutes.</h3>
+              <p>Close to your usual of about 20.</p>
+              <fieldset class="pills" style="justify-content: center">
+                <legend>How did they feel? (optional)</legend>
+                <input type="radio" name="feel" id="f-st" value="strong"><label for="f-st">Strong</label>
+                <input type="radio" name="feel" id="f-ge" value="gentle"><label for="f-ge">Gentle</label>
+                <input type="radio" name="feel" id="f-us" value="usual"><label for="f-us">Like usual</label>
+              </fieldset>
+              <div class="stack push">
+                <button class="btn btn--primary" type="button">Save count</button>
+                <button class="btn btn--text" type="button" style="justify-self: center">Discard</button>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>Ten reached</b><span>Bean cheers; the time sits beside your usual</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="screen">
+            <div class="appbar"><span class="appbar__title">History</span><span class="appbar__meta">Last 14 days</span></div>
+            <div class="screen__body">
+              <div class="chart" role="img" aria-label="Minutes to reach ten each day for 14 days, between 16 and 26, today 17">
+                <div class="chart__key" aria-hidden="true"><b>Minutes to ten</b><span>Usual, 20 min</span></div>
+                <div class="chart__plot">
+                  <i style="--v: 21"></i><i style="--v: 19"></i><i style="--v: 24"></i><i style="--v: 17"></i><i style="--v: 22"></i><i style="--v: 20"></i><i style="--v: 26"></i><i style="--v: 19"></i><i style="--v: 21"></i><i style="--v: 25"></i><i style="--v: 16"></i><i style="--v: 23"></i><i style="--v: 18"></i><i class="today" style="--v: 17"></i>
+                  <div class="chart__usual"></div>
+                </div>
+                <div class="chart__axis"><span>21 Nov</span><span>Today</span></div>
+              </div>
+              <ul class="rows">
+                <li><a class="k" href="#screens">Today<small>19:12</small></a><span class="v">17 min</span></li>
+                <li><a class="k" href="#screens">Thu 3 Dec<small>19:42</small></a><span class="v">18 min</span></li>
+                <li><a class="k" href="#screens">Wed 2 Dec<small>20:05</small></a><span class="v">23 min</span></li>
+                <li><a class="k" href="#screens">Tue 1 Dec<small>19:30</small></a><span class="v">16 min</span></li>
+              </ul>
+            </div>
+            <nav class="tabs" aria-label="App">
+              <a href="#screens"><span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-today"/></svg></span>Today</a>
+              <a href="#screens" aria-current="page"><span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg></span>History</a>
+              <a href="#screens"><span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></span>Settings</a>
+            </nav>
+          </div>
+          <figcaption><b>History</b><span>How long ten took, against your usual</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="screen">
+            <div class="appbar"><span class="appbar__title">Settings</span></div>
+            <div class="screen__body">
+              <ul class="rows">
+                <li><span class="k">Due date<small>30 weeks, 5 days today</small></span><span class="v">6 Feb 2027</span></li>
+                <li><span class="k">Maternity unit<small>Called from the safety sheet</small></span><span class="v">0161 496 0000</span></li>
+                <li><label class="k" for="s-rem">Daily reminder<small>Evening, 19:30</small></label><span class="switch"><input type="checkbox" role="switch" id="s-rem" checked><i></i></span></li>
+                <li><label class="k" for="s-buzz">Buzz on each tap<small>So you can count eyes closed</small></label><span class="switch"><input type="checkbox" role="switch" id="s-buzz" checked><i></i></span></li>
+                <li><a class="k" href="#screens">Share with my midwife<small>A PDF of every count</small></a><svg class="icon chev" aria-hidden="true"><use href="#i-share"/></svg></li>
+                <li><a class="k" href="#screens">About counting and safety<small>When to call, what counts</small></a><svg class="icon chev" aria-hidden="true"><use href="#i-chevron"/></svg></li>
+              </ul>
+            </div>
+            <nav class="tabs" aria-label="App">
+              <a href="#screens"><span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-today"/></svg></span>Today</a>
+              <a href="#screens"><span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg></span>History</a>
+              <a href="#screens" aria-current="page"><span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></span>Settings</a>
+            </nav>
+          </div>
+          <figcaption><b>Settings</b><span>Six rows; nothing hidden behind menus</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="screen">
+            <div class="dimmed" aria-hidden="true">
+              <div class="appbar"><span class="icon-btn"><svg class="icon"><use href="#i-close"/></svg></span><span class="appbar__title">Counting</span><span class="counter__clock">2:00:00</span></div>
+              <div class="screen__body"><p class="tally"><b>6</b><span>of 10</span></p></div>
+            </div>
+            <div class="scrim" aria-hidden="true"></div>
+            <div class="sheet" role="dialog" aria-labelledby="safe-h" aria-modal="false">
+              <span class="sheet__grip" aria-hidden="true"></span>
+              <svg class="bean" data-pose="calm" aria-hidden="true" focusable="false"><use href="#bean"/></svg>
+              <h3 id="safe-h">Call your maternity unit now.</h3>
+              <p>Two hours, and six movements. Fewer movements than usual can mean baby needs checking. Don’t wait until tomorrow.</p>
+              <div class="stack">
+                <button class="btn btn--loud" type="button"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call maternity unit</button>
+                <button class="btn btn--text" type="button" style="justify-self: center">I’ve already called</button>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>Call your unit</b><span>At two hours without ten, or from Today</span></figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="states" aria-labelledby="states-h">
+    <div class="container">
+      <div class="block__head">
+        <h2 id="states-h">When there’s nothing, or it breaks</h2>
+        <p>History loads from the phone, so it waits briefly, starts empty and can fail to export. Each gets its own screen.</p>
+      </div>
+      <div class="screens">
+
+        <figure class="shot">
+          <div class="screen screen--short" aria-busy="true">
+            <div class="appbar"><span class="appbar__title">History</span></div>
+            <div class="screen__body">
+              <div class="skel" aria-hidden="true"><i class="wide"></i><i></i><i class="short"></i><i></i><i class="short"></i></div>
+              <p class="visually-hidden">Loading your counts</p>
+            </div>
+          </div>
+          <figcaption><b>Loading</b><span>A skeleton in the chart’s shape</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="screen screen--short">
+            <div class="appbar"><span class="appbar__title">History</span></div>
+            <div class="screen__body screen__body--center">
+              <svg class="bean" data-pose="sleepy" style="width: 130px; height: 143px" aria-hidden="true" focusable="false"><use href="#bean"/></svg>
+              <h3>No counts yet.</h3>
+              <p>Each count you finish lands here, with how long ten took.</p>
+              <div class="stack push"><button class="btn btn--primary" type="button">Start counting</button></div>
+            </div>
+          </div>
+          <figcaption><b>Empty</b><span>Sleepy Bean and the one action</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="screen screen--short">
+            <div class="appbar"><span class="appbar__title">Share with my midwife</span></div>
+            <div class="screen__body">
+              <div class="alert" role="alert">
+                <b><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>The PDF wasn’t saved.</b>
+                <p>Your phone may be low on space. Free some up, then try again. Your counts are safe.</p>
+              </div>
+              <div class="stack push"><button class="btn btn--primary" type="button">Try again</button></div>
+            </div>
+          </div>
+          <figcaption><b>Error</b><span>What broke, and what to do</span></figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tokens" aria-labelledby="tokens-h">
+    <div class="container">
+      <div class="block__head">
+        <h2 id="tokens-h">The palette, ready for Compose</h2>
+        <p>Hum’s cut paper with Bean’s blush added. Each colour has one job; hex values and Compose names are in docs/PLAN.md.</p>
+      </div>
+      <dl class="swatches">
+        <div><dt>Paper</dt><dd>Every screen’s ground, grained</dd><span class="chip" style="--c: var(--color-paper)"></span></div>
+        <div><dt>Ink</dt><dd>Text, the chosen pill, the count</dd><span class="chip" style="--c: var(--color-ink)"></span></div>
+        <div><dt>Pear</dt><dd>The one primary action</dd><span class="chip" style="--c: var(--color-accent)"></span></div>
+        <div><dt>Coral</dt><dd>Only the call to the unit</dd><span class="chip" style="--c: var(--color-accent-3)"></span></div>
+        <div><dt>Mint</dt><dd>Progress: feet, bars, switches</dd><span class="chip" style="--c: var(--color-mint-deep)"></span></div>
+        <div><dt>Blush</dt><dd>Bean, and nothing else</dd><span class="chip" style="--c: var(--color-blush)"></span></div>
+        <div><dt>Blue</dt><dd>Text links and the focus ring</dd><span class="chip" style="--c: var(--color-accent-2)"></span></div>
+        <div><dt>Edge</dt><dd>The card-stock lip under buttons</dd><span class="chip" style="--c: var(--color-edge)"></span></div>
+      </dl>
+      <div class="typespec">
+        <div><span class="sample-figure">7</span><small>The count, Chillax 600 at 88sp, tabular</small></div>
+        <div><span class="sample-head">Ready when baby is.</span><small>Screen heads, Chillax 600 at 28sp</small></div>
+        <div><p class="sample-body">Fewer movements than usual can mean baby needs checking.</p><small>Body, Chillax 500 at 16sp, never smaller</small></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <p>Bean is a counting aid, never a diagnosis. If movements change, call your maternity unit straight away.</p>
+    <p>Type is Chillax by the Indian Type Foundry, from <a href="https://www.fontshare.com/fonts/chillax">Fontshare</a>. The build plan lives in docs/PLAN.md.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.querySelector('[data-live]');
+  if (!root) return;
+  const $ = (s) => root.querySelector(s);
+  const tap = $('[data-tap]'), bean = tap.querySelector('.bean'), num = $('[data-num]'), clock = $('[data-clock]');
+  const feet = [...root.querySelectorAll('.feet li')], undo = $('[data-undo]'), pause = $('[data-pause]'), pauseLabel = $('[data-pause-label]');
+  const countPanel = $('[data-panel="count"]'), donePanel = $('[data-panel="done"]'), doneText = $('[data-done-text]');
+  const again = $('[data-again]'), reset = $('[data-reset]'), status = $('[data-status]'), title = $('[data-title]');
+  let n = 0, acc = 0, since = 0, running = false, timer = 0, side = 0, kickTimer = 0;
+
+  const elapsed = () => acc + (running ? Date.now() - since : 0);
+  const mmss = (ms) => { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  const spoken = (ms) => { const s = Math.max(1, Math.floor(ms / 1000)), m = Math.floor(s / 60), r = s % 60, sec = r + (r === 1 ? ' second' : ' seconds'); return m ? m + (m === 1 ? ' minute' : ' minutes') + (r ? ' ' + sec : '') : sec; };
+  const tick = () => { clock.textContent = mmss(elapsed()); };
+  const run = () => { if (running) return; since = Date.now(); running = true; timer = setInterval(tick, 250); };
+  const stop = () => { if (!running) return; acc += Date.now() - since; running = false; clearInterval(timer); tick(); };
+  const render = () => {
+    num.textContent = n;
+    feet.forEach((li, i) => li.classList.toggle('on', i < n));
+    undo.disabled = n === 0;
+    pause.disabled = n === 0;
+    pauseLabel.textContent = running || n === 0 ? 'Pause' : 'Resume';
+  };
+  const kick = () => {
+    side ^= 1;
+    bean.dataset.pose = side ? 'kick-r' : 'kick-l';
+    clearTimeout(kickTimer);
+    kickTimer = setTimeout(() => { delete bean.dataset.pose; }, 300);
+  };
+  const finish = () => {
+    stop();
+    doneText.textContent = 'Ten movements in ' + spoken(acc) + '.';
+    title.textContent = 'Done'; reset.hidden = true;
+    countPanel.hidden = true; donePanel.hidden = false;
+    again.focus();
+  };
+  const restart = () => {
+    stop(); n = 0; acc = 0; clock.textContent = '00:00';
+    title.textContent = 'Counting'; reset.hidden = false;
+    donePanel.hidden = true; countPanel.hidden = false;
+    status.textContent = ''; render();
+  };
+
+  tap.addEventListener('click', () => {
+    run(); n += 1; kick(); render();
+    status.textContent = n + ' of 10';
+    if (n >= 10) finish();
+  });
+  undo.addEventListener('click', () => { if (n > 0) { n -= 1; render(); status.textContent = n + ' of 10'; } });
+  pause.addEventListener('click', () => { running ? stop() : run(); render(); });
+  again.addEventListener('click', () => { restart(); tap.focus(); });
+  reset.addEventListener('click', restart);
+  render();
+})();
+</script>
+</body>
+</html>
